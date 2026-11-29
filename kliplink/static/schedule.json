@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28 21:57",
+ "updated": "2026-11-29 11:20",
  "slots": [
   "13:00",
   "18:30",
@@ -229,9 +229,11 @@
    "time": "13:00",
    "title": "Kendine Müzisyen 6 kişilik hostu tiye aldı 😂",
    "streamer": "Kendine Müzisyen",
-   "status": "hazır (kullanıcı paylaşacak)",
+   "status": "kullanıcı paylaştı (Instagram)",
    "kick_clip": "vod 139870720 @600s",
-   "platform": "TikTok + Instagram (kullanıcı)"
+   "platform": "TikTok + Instagram (kullanıcı)",
+   "ig_views": 206,
+   "ig_watch_pct": 75
   },
   {
    "date": "2026-11-27",

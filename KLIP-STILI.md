@@ -132,3 +132,4 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 - Tepki kliplerinde yayıncının neye güldüğü/tepki verdiği EKRAN mutlaka görünsün (kamera üstte + izlediği video/ekran altta); sadece kamera bırakma (Eray gülme krizi düzeltmesi, 29 Kasım)
 - 2026-12-01 · Eray'ın izlediği derleme videolarında (Madara Olduk, X topluluğu, Azerice videolar) hamam böceği vb. kesitler çıkabiliyor; chatte kelime geçmese de izleyici Kick kliplerinin başlıklarını (böcek, hamambocee vb.) tara. Kick artık geçmiş yayın kaydını vermiyor: izleyici klipleri (1080p60) ve canlı kayıt ana kaynak.
 - 2026-12-01 · Küfürleri bipleme/bulanıklaştırma YAPMA: espri küfürdeyse doğal kalsın (hamam böceği klipleri düzeltmesi).
+- 2026-12-01 · Kullanıcının özellikle istediği anlarda (ör. Among Us YouTube ders) 20 sn sınırına takılma, olayın tamamını hızlandırmadan ver.

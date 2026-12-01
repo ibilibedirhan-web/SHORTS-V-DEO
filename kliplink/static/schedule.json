@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29 18:55",
+ "updated": "2026-12-01 22:55",
  "slots": [
   "13:00",
   "18:30",
@@ -352,6 +352,26 @@
    "kick_clip": "vod 140787296 @~2640s",
    "platform": "TikTok + Instagram (kullanıcı)",
    "note": "28 Kasım yayını"
+  },
+  {
+   "date": "2026-12-01",
+   "time": "23:00",
+   "title": "Eray hamam böceği pizza videosu (react)",
+   "streamer": "Eray",
+   "status": "hazır (kullanıcı paylaşacak)",
+   "kick_clip": "clip_01M8SH2RSHANA6SMNY108B41KT",
+   "platform": "TikTok + Instagram (kullanıcı)",
+   "note": "1 Aralık yayını, Madara Olduk içinden"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "13:00",
+   "title": "Eray hamam böceği 2 (react)",
+   "streamer": "Eray",
+   "status": "hazır (kullanıcı paylaşacak)",
+   "kick_clip": "clip_01M8SH92M2G3DK26PWA6PX0M81",
+   "platform": "TikTok + Instagram (kullanıcı)",
+   "note": "1 Aralık yayını, Madara Olduk içinden"
   }
  ],
  "analyst": [

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T15:57Z",
+  "updated": "2026-12-14T19:30Z",
   "slots": [
     "13:00",
     "18:30",
@@ -632,6 +632,16 @@
       "platform": "YouTube Shorts + TikTok + Instagram",
       "kick_clip": "VOD 13.12 ~03:01 TR (14.12 gece)",
       "note": "react düzeni, başlıksız, 10 sn; yatak + acılı yemek pişiren böcek"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "23:00",
+      "title": "Eray yapay zeka hamam böceği: Baba para lazım",
+      "streamer": "Eray",
+      "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
+      "platform": "YouTube Shorts + TikTok + Instagram",
+      "kick_clip": "VOD 12.12 ~10:50 TR gece (offset 27976)",
+      "note": "react düzeni, başlıksız, 38 sn; sondaki küfürden önce kesildi"
     }
   ],
   "analyst": [

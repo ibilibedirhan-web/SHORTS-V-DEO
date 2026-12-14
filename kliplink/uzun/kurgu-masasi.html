@@ -1,174 +1,147 @@
 <title>Raynax kurgu masası</title>
-<meta name="claude:search" content="A phone-friendly video editing desk for a long YouTube compilation of livestream clips. Each clip can be trimmed with draggable start and end handles, reordered, zoomed at a chosen moment, given a transition and volume, then the whole sequence previewed. It looks like a dark editing app with a player on top and a colored timeline strip of clips below. Also known as a timeline editor, edit decision list or video cut planner.">
+<meta name="claude:search" content="A plain, phone-friendly video editing page for a long YouTube compilation of livestream clips. Pick a clip, drag its start and end, reorder the list, and preview the whole sequence; extra options like zoom, volume, speed and transitions sit in a collapsed section. Minimal single-column layout with a player on top, a thin timeline strip and a simple clip list. Also known as a timeline editor or cut list.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday tool, a working editor
-   IDEA a small video editing desk: player, timeline strip, inspector
-   PICTURE the live player with KICK.COM label, zoom box, and the timeline strip of clips drawn to length
-   COLOUR graphite ground, white ink, Raynax magenta #E5004F accent, Kick green for the label, streamer colors on clips
-   TYPE Space Grotesk + Inter
-   LAYOUT laptop: player+inspector left, clip list right; phone: player sticky on top, strip, inspector, list */
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f5,#111214);--panel:light-dark(#ffffff,#1b1c20);--line:light-dark(#dcdce2,#2c2d33);--ink:light-dark(#141418,#f2f2f4);--mute:light-dark(#5d5e68,#a2a3ad);--acc:#E5004F;--kick:#53fc18;--in:light-dark(#fff,#24252b)}
+/* VOICE everyday tool, quiet
+   IDEA a plain cut list: one player, one strip, one list
+   PICTURE the player itself, with the kick label as it will render
+   COLOUR plain ground, ink, one accent #E5004F
+   TYPE Inter only
+   LAYOUT one column, max 680px, on every screen */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#777,#8d8d93);--line:light-dark(#ececee,#232326);--soft:light-dark(#f5f5f6,#19191b);--acc:#E5004F;--kick:#53fc18}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
-h1{font-size:clamp(24px,4vw,34px)}
-h2{font-size:18px}
 button,select,input{font:inherit;color:inherit}
-button{background:var(--in);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer}
-button:hover{border-color:var(--mute)}
-button:active{transform:translateY(1px)}
-button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-button.on{background:color-mix(in srgb,var(--acc) 18%,var(--in));border-color:var(--acc)}
-select,input[type=text],input[type=number]{background:var(--in);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px;font-size:16px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));padding-block:18px 60px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}
-.meta{color:var(--mute);font-size:14px}
+button{background:var(--soft);border:0;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+button:active{opacity:.7}
+button.pri{background:var(--acc);color:#fff;font-weight:600}
+button.on{background:var(--ink);color:var(--bg)}
+button.txt{background:none;padding:0 6px;color:var(--mute)}
+select,input[type=text]{background:var(--soft);border:0;border-radius:10px;min-height:40px;padding:0 12px;font-size:16px}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 60px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+h1{font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em}
+h2{font-size:16px;font-weight:600;margin:0}
 .status{font-size:13px;color:var(--mute);white-space:nowrap}
-.grid{display:grid;gap:16px}
-@media(min-width:960px){.grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.side{max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:12px}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
-.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.playerbox{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-bottom:8px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform-origin:0 0;transition:transform .12s}
-.kick{position:absolute;left:2.6%;bottom:3.5%;background:rgba(0,0,0,.72);color:#fff;font:700 clamp(10px,2.2vw,16px)/1 "Space Grotesk",sans-serif;padding:.45em .6em;border-radius:4px;pointer-events:none}
+.kick{position:absolute;left:2.6%;bottom:3.5%;background:rgba(0,0,0,.72);color:#fff;font:700 clamp(9px,2vw,14px)/1 Inter,sans-serif;padding:.45em .6em;border-radius:4px;pointer-events:none}
 .kick b{color:var(--kick)}
 .zbox{position:absolute;border:2px dashed #ffd400;pointer-events:none}
 .fx{position:absolute;inset:0;pointer-events:none;opacity:0}
 .fx.static{opacity:1;background:repeating-linear-gradient(0deg,#ddd 0 1px,#222 1px 3px),#555;animation:sn .08s steps(3) infinite}
 .fx.black{opacity:1;background:#000;transition:opacity .4s}
 @keyframes sn{0%{background-position:0 0}50%{background-position:0 7px}100%{background-position:0 13px}}
-.cap{position:absolute;left:0;right:0;bottom:10%;text-align:center;color:#fff;font:700 clamp(13px,3vw,24px)/1.2 Inter,sans-serif;text-shadow:0 2px 6px #000;padding:0 6%;pointer-events:none}
+.cap{position:absolute;left:0;right:0;bottom:10%;text-align:center;color:#fff;font:700 clamp(13px,3vw,22px)/1.2 Inter,sans-serif;text-shadow:0 2px 6px #000;padding:0 6%;pointer-events:none}
 .tap{position:absolute;inset:0}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.strip{display:flex;gap:2px;height:46px;margin-top:12px;border-radius:8px;overflow:hidden;background:var(--line)}
-.strip div{position:relative;flex:1 1 0;cursor:pointer;color:#fff;font:600 11px/1 Inter;padding:4px;overflow:hidden;white-space:nowrap}
-.strip div.sel{outline:3px solid var(--ink);outline-offset:-3px}
-.strip div.off{opacity:.25}
-.tot{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
-.tot b{color:var(--ink);font-variant-numeric:tabular-nums}
-.bar{position:relative;height:56px;margin:14px 10px 6px;touch-action:none}
-.bar .rail{position:absolute;left:0;right:0;top:20px;height:16px;background:var(--line);border-radius:4px}
-.bar .keep{position:absolute;top:20px;height:16px;background:color-mix(in srgb,var(--acc) 55%,transparent);border-radius:2px}
-.bar .sub{position:absolute;top:38px;height:5px;background:var(--mute);border-radius:2px;opacity:.6}
-.bar .ph{position:absolute;top:10px;width:2px;height:36px;background:var(--ink);margin-left:-1px}
-.bar .zm{position:absolute;top:12px;width:10px;height:10px;margin-left:-5px;background:#ffd400;transform:rotate(45deg)}
-.bar .h{position:absolute;top:6px;width:30px;height:44px;margin-left:-15px;display:grid;place-items:center;cursor:ew-resize}
-.bar .h::after{content:"";width:8px;height:40px;border-radius:4px;background:var(--acc);box-shadow:0 0 0 2px var(--panel)}
-.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;color:var(--mute)}
-.times b{display:block;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:8px;margin-top:8px}
+.ctl button{flex:1}
+.strip{display:flex;gap:2px;height:8px;margin-top:8px;border-radius:4px;overflow:hidden}
+.strip div{flex:1 1 0;cursor:pointer;background:var(--line)}
+.strip div.sel{background:var(--acc)}
+.strip div.off{opacity:.3}
+#tot{display:none}
+.ed{margin-top:14px}
+.ehead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ehead h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{position:relative;height:48px;margin:12px 12px 4px;touch-action:none}
+.bar .rail{position:absolute;left:0;right:0;top:18px;height:12px;background:var(--line);border-radius:6px}
+.bar .keep{position:absolute;top:18px;height:12px;background:var(--acc);opacity:.35;border-radius:2px}
+.bar .sub{display:none}
+.bar .ph{position:absolute;top:10px;width:2px;height:28px;background:var(--ink);margin-left:-1px}
+.bar .zm{position:absolute;top:10px;width:8px;height:8px;margin-left:-4px;background:#ffd400;border-radius:50%}
+.bar .h{position:absolute;top:4px;width:30px;height:40px;margin-left:-15px;display:grid;place-items:center;cursor:ew-resize}
+.bar .h::after{content:"";width:6px;height:32px;border-radius:3px;background:var(--acc)}
+.times{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.times b{color:var(--ink);font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.row>button{flex:1}
 .row label{font-size:14px;color:var(--mute)}
-.sec{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.sec h3{font-size:15px;margin-bottom:6px}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0}
+.sec{margin-top:14px}
+.sec h3{font-size:14px;font-weight:600;margin:0 0 4px}
 .hint{font-size:13px;color:var(--mute);margin:4px 0 0}
 input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
-.subs{max-height:180px;overflow:auto;font-size:14px;margin-top:6px;border:1px solid var(--line);border-radius:10px}
-.subs p{margin:0;padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line)}
+.subs{max-height:170px;overflow:auto;font-size:14px;margin-top:4px}
+.subs p{margin:0;padding:5px 0;cursor:pointer;border-bottom:1px solid var(--line)}
 .subs p span{color:var(--mute);font-variant-numeric:tabular-nums;margin-right:8px}
-.subs p.inr{background:color-mix(in srgb,var(--acc) 10%,transparent)}
-.list{display:grid;gap:8px}
-.it{display:grid;grid-template-columns:28px 96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer}
-.it.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.it.off{opacity:.5}
-.it .n{font:700 15px "Space Grotesk";text-align:center;color:var(--mute)}
-.it .th{aspect-ratio:16/9;border-radius:6px;background:#000 center/cover;border-left:4px solid}
-.it .t{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.it .d{font-size:13px;color:var(--mute)}
-.mv{display:flex;flex-direction:column;gap:4px}
-.mv button{min-height:30px;padding:0 9px}
-.warn{background:color-mix(in srgb,var(--acc) 12%,var(--panel));border:1px solid var(--acc);border-radius:10px;padding:10px;margin-top:10px;font-size:14px}
-.empty{padding:30px 10px;text-align:center;color:var(--mute)}
-@media(max-width:959px){.playerbox{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:6px}body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}}
-@media(max-width:520px){.it{grid-template-columns:22px 76px minmax(0,1fr) auto;gap:8px}.stage{border-radius:8px}}
+.subs p.inr{color:var(--ink)}
+.subs p:not(.inr){color:var(--mute)}
+.lhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 6px}
+.list{display:grid}
+.it{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.it.sel .t{color:var(--acc)}
+.it.off{opacity:.4}
+.it .n{font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.it .t{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .d{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.it .th{display:none}
+.mv{display:flex;gap:2px}
+.mv button{min-height:34px;width:34px;padding:0;background:none;color:var(--mute)}
+.empty{padding:24px 0;text-align:center;color:var(--mute)}
+.done{margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.done button{flex:1}
 </style>
 
 <div class="wrap">
-<header>
- <div><h1>Gülersen Kaybedersin kurgu masası</h1><div class="meta" id="sum">Klipler yükleniyor…</div></div>
- <div class="status" id="st">Bağlanıyor…</div>
-</header>
-<div class="grid">
- <div>
-  <div class="playerbox">
-   <div class="stage" id="stage">
-    <video id="v" playsinline preload="auto"></video>
-    <div class="zbox" id="zb" hidden></div>
-    <div class="kick" id="kick">KICK.COM/<b id="kch">ERAY</b></div>
-    <div class="cap" id="cap"></div>
-    <div class="fx" id="fx"></div>
-    <div class="tap" id="tap"></div>
-   </div>
-   <div class="ctl">
-    <button class="pri" id="bPlay">▶ Klibi oynat</button>
-    <button id="bSeq">▶ Tüm videoyu önizle</button>
-    <button id="bStop">■ Dur</button>
-    <span class="status" id="clock">0:00</span>
-   </div>
-  </div>
-  <div class="strip" id="strip"></div>
-  <div class="tot"><span>Sıra ve uzunluk (kapalı klipler soluk)</span><span>Toplam <b id="total">0:00</b></span></div>
-
-  <div class="panel" id="ed" style="margin-top:14px" hidden>
-   <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">
-    <h2 id="eName">Klip</h2>
-    <button id="bOn">Videoda var</button>
-   </div>
-   <div class="bar" id="bar">
-    <div class="rail"></div><div class="keep" id="keep"></div><div id="subm"></div>
-    <div class="zm" id="zmk" hidden></div><div class="ph" id="ph"></div>
-    <div class="h" id="hIn" aria-label="Başlangıç"></div><div class="h" id="hOut" aria-label="Bitiş"></div>
-   </div>
-   <div class="times"><div>Başlangıç<b id="tIn">0.0</b></div><div>Bitiş<b id="tOut">0.0</b></div><div>Süre<b id="tLen">0.0</b></div></div>
-   <div class="row">
-    <button id="inNow">Başlangıç = şu an</button><button id="outNow">Bitiş = şu an</button>
-   </div>
-   <div class="row">
-    <button data-n="in,-1">Baş −1 sn</button><button data-n="in,1">Baş +1 sn</button>
-    <button data-n="out,-1">Son −1 sn</button><button data-n="out,1">Son +1 sn</button>
-   </div>
-   <p class="hint">Pembe tutamaçları sürükle. Pembe alan videoya girecek kısım, gri çizgiler konuşmalar. Olayın başı kesilmesin diye başlangıcı biraz geri al.</p>
-
-   <div class="sec"><h3>Konuşmalar</h3><p class="hint">Bir satıra dokun, oraya gider.</p><div class="subs" id="subs"></div></div>
-
-   <div class="sec"><h3>Yakınlaştırma (zoom)</h3>
-    <div class="row"><button id="zOn">Zoom kapalı</button><button id="zNow">Zoom anı = şu an</button><span class="status" id="zAt"></span></div>
-    <div class="row" style="display:block"><label for="zSize">Ne kadar yakın</label><input type="range" id="zSize" min="15" max="80" step="1"></div>
-    <p class="hint">Videoya dokunarak zoom yapılacak yeri seç (sarı kutu). Zoom anından klibin sonuna kadar yakın kalır.</p>
-   </div>
-
-   <div class="sec"><h3>Ses, hız, geçiş</h3>
-    <div class="row" style="display:block"><label for="vol">Ses <b id="volv">100</b>%</label><input type="range" id="vol" min="0" max="200" step="5"></div>
-    <div class="row"><label for="spd">Hız</label><select id="spd"><option value="1">Normal</option><option value="1.1">Biraz hızlı</option><option value="1.25">Hızlı</option><option value="0.85">Biraz yavaş</option></select>
-     <label for="tr">Sonraki klibe geçiş</label><select id="tr"><option value="static">TV paraziti</option><option value="cut">Düz kesme</option><option value="black">Kararma</option><option value="fade">Yumuşak geçiş</option></select></div>
-   </div>
-
-   <div class="sec"><h3>Ekran yazısı (isteğe bağlı)</h3>
-    <div class="row"><input type="text" id="lbl" maxlength="80" placeholder="Boş bırakırsan yazı çıkmaz" style="flex:1"></div>
-    <div class="row"><label for="kn">Kanal etiketi</label><input type="text" id="kn" maxlength="30" style="width:150px"></div>
-   </div>
-
-   <div class="sec"><div class="row"><button id="del">Klibi sil</button><span id="delq" hidden>Emin misin? <button class="pri" id="delY">Evet, sil</button> <button id="delN">Vazgeç</button></span></div></div>
-  </div>
+<header><h1>Kurgu</h1><span class="status"><b id="total">0:00</b> · <span id="st">Bağlanıyor…</span></span></header>
+<div id="sum" hidden></div>
+<div class="playerbox">
+ <div class="stage" id="stage">
+  <video id="v" playsinline preload="auto"></video>
+  <div class="zbox" id="zb" hidden></div>
+  <div class="kick" id="kick">KICK.COM/<b id="kch">ERAY</b></div>
+  <div class="cap" id="cap"></div>
+  <div class="fx" id="fx"></div>
+  <div class="tap" id="tap"></div>
  </div>
-
- <div class="side">
-  <div class="panel">
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>Klipler</h2>
-    <label class="status"><input type="file" id="up" accept="video/mp4,video/quicktime,video/webm" hidden><button id="bUp" type="button">+ Video ekle</button></label></div>
-   <p class="hint" id="upmsg">Sıra okları ile yer değiştir. Kapattığın klip videoya girmez.</p>
-   <div class="list" id="list" style="margin-top:10px"><div class="empty">Klipler yükleniyor…</div></div>
-  </div>
-  <div class="panel" style="margin-top:14px">
-   <h2>Bitti mi?</h2>
-   <p class="hint">Ayarlar kendiliğinden kaydedilir. Bitirince aşağıya bas, sonra sohbette bana "render et" yaz. Videoyu tam kalitede senin ayarlarınla çıkarırım.</p>
-   <div class="row"><button class="pri" id="bDone">Kurgu hazır</button><span class="status" id="doneMsg"></span></div>
-  </div>
- </div>
+ <div class="ctl"><button class="pri" id="bPlay">▶ Klip</button><button id="bSeq">▶ Tüm video</button></div>
+ <div class="strip" id="strip"></div>
 </div>
+
+<div class="ed" id="ed" hidden>
+ <div class="ehead"><h2 id="eName">Klip</h2><button id="bOn">Videoda</button></div>
+ <div class="bar" id="bar">
+  <div class="rail"></div><div class="keep" id="keep"></div><div id="subm"></div>
+  <div class="zm" id="zmk" hidden></div><div class="ph" id="ph"></div>
+  <div class="h" id="hIn" aria-label="Başlangıç"></div><div class="h" id="hOut" aria-label="Bitiş"></div>
+ </div>
+ <div class="times"><span>Baş <b id="tIn">0.0</b></span><span><b id="tLen">0.0</b></span><span>Son <b id="tOut">0.0</b></span></div>
+ <div class="row"><button id="inNow">Başı burası</button><button id="outNow">Sonu burası</button></div>
+
+ <details>
+  <summary>Diğer ayarlar</summary>
+  <div class="sec"><h3>İnce ayar</h3><div class="row">
+   <button data-n="in,-1">Baş −1</button><button data-n="in,1">Baş +1</button><button data-n="out,-1">Son −1</button><button data-n="out,1">Son +1</button></div></div>
+  <div class="sec"><h3>Konuşmalar</h3><div class="subs" id="subs"></div></div>
+  <div class="sec"><h3>Zoom</h3>
+   <div class="row"><button id="zOn">Kapalı</button><button id="zNow">Zoom burada başlasın</button></div>
+   <p class="hint"><span id="zAt"></span> Yeri seçmek için videoya dokun.</p>
+   <input type="range" id="zSize" min="15" max="80" step="1" aria-label="Zoom yakınlığı">
+  </div>
+  <div class="sec"><h3>Ses <span id="volv">100</span>%</h3><input type="range" id="vol" min="0" max="200" step="5" aria-label="Ses"></div>
+  <div class="sec row">
+   <label for="spd">Hız</label><select id="spd"><option value="1">Normal</option><option value="1.1">Biraz hızlı</option><option value="1.25">Hızlı</option><option value="0.85">Biraz yavaş</option></select>
+   <label for="tr">Geçiş</label><select id="tr"><option value="static">TV paraziti</option><option value="cut">Düz kesme</option><option value="black">Kararma</option><option value="fade">Yumuşak</option></select>
+  </div>
+  <div class="sec"><h3>Ekran yazısı</h3><input type="text" id="lbl" maxlength="80" placeholder="Boş = yazı yok" style="width:100%"></div>
+  <div class="sec row"><label for="kn">Kanal etiketi</label><input type="text" id="kn" maxlength="30" style="flex:1"></div>
+  <div class="sec row"><button class="txt" id="del">Klibi sil</button><span id="delq" hidden>Emin misin? <button class="pri" id="delY">Sil</button> <button id="delN">Vazgeç</button></span></div>
+ </details>
+</div>
+
+<div class="lhead"><h2>Klipler</h2><span><input type="file" id="up" accept="video/mp4,video/quicktime,video/webm" hidden><button class="txt" id="bUp" type="button">+ Video ekle</button></span></div>
+<p class="hint" id="upmsg" hidden></p>
+<div class="list" id="list"><div class="empty">Yükleniyor…</div></div>
+
+<div class="done"><button class="pri" id="bDone">Kurgu hazır</button><span class="status" id="doneMsg">Sonra bana "render et" yaz.</span></div>
 </div>
 
 <script>
@@ -189,20 +162,19 @@ function setSt(t){$('st').textContent=t}
 function totals(){
  const L=live();let t=0;L.forEach((c,i)=>{t+=len(c);if(i<L.length-1)t+=trLen(c.trans)});
  $('total').textContent=mmss(t);
- $('sum').textContent=L.length+' klip videoda, '+mmss(t)+' toplam. Hedef 8–10 dakika.';
+ $('st').textContent=L.length+' klip';
 }
 function drawStrip(){
  const S=sorted();
- $('strip').innerHTML=S.map(c=>`<div data-id="${esc(c.id)}" class="${c.id===sel?'sel':''} ${c.on===false?'off':''}" style="flex-grow:${Math.max(.5,len(c))};background:${COL[c.ch]||'#666'}">${esc(c.id)}</div>`).join('');
+ $('strip').innerHTML=S.map(c=>`<div data-id="${esc(c.id)}" class="${c.id===sel?'sel':''} ${c.on===false?'off':''}" style="flex-grow:${Math.max(.5,len(c))}"></div>`).join('');
  totals();
 }
 function drawList(){
  const S=sorted();
- if(!S.length){$('list').innerHTML='<div class="empty">Henüz klip yok. "+ Video ekle" ile ekleyebilirsin.</div>';return}
+ if(!S.length){$('list').innerHTML='<div class="empty">Henüz klip yok.</div>';return}
  $('list').innerHTML=S.map((c,i)=>`<div class="it ${c.id===sel?'sel':''} ${c.on===false?'off':''}" data-id="${esc(c.id)}">
   <div class="n">${i+1}</div>
-  <div class="th" style="border-color:${COL[c.ch]||'#666'};${c.thumb?`background-image:url('${esc(c.thumb)}')`:''}"></div>
-  <div><div class="t">${esc(c.ad||c.id)}</div><div class="d">${esc((c.ch||'').toUpperCase())} · ${f1(len(c))} sn${c.zoomOn?' · zoom':''}${c.on===false?' · kapalı':''}</div></div>
+  <div class="t">${esc(c.ad||c.id)}</div><div class="d">${f1(len(c))} sn</div>
   <div class="mv"><button data-mv="-1" aria-label="Yukarı">▲</button><button data-mv="1" aria-label="Aşağı">▼</button></div></div>`).join('');
 }
 function drawAll(){drawStrip();drawList();if(sel&&clips[sel])drawEd();else $('ed').hidden=true}
@@ -210,23 +182,23 @@ function drawAll(){drawStrip();drawList();if(sel&&clips[sel])drawEd();else $('ed
 function drawEd(){
  const c=clips[sel];$('ed').hidden=false;
  $('eName').textContent=(c.ad||c.id)+' · '+(c.ch||'').toUpperCase();
- $('bOn').textContent=c.on===false?'Videoda yok (aç)':'Videoda var';$('bOn').classList.toggle('on',c.on!==false);
+ $('bOn').textContent=c.on===false?'Videoda değil':'Videoda';$('bOn').classList.toggle('on',c.on!==false);
  $('tIn').textContent=f1(c.inn);$('tOut').textContent=f1(c.out);$('tLen').textContent=f1(c.out-c.inn)+' sn';
  const W=c.dur||1;
  $('keep').style.left=(c.inn/W*100)+'%';$('keep').style.width=((c.out-c.inn)/W*100)+'%';
  $('hIn').style.left=(c.inn/W*100)+'%';$('hOut').style.left=(c.out/W*100)+'%';
  $('subm').innerHTML=(c.subs||[]).map(s=>`<div class="sub" style="left:${s[0]/W*100}%;width:${Math.max(.4,(s[1]-s[0])/W*100)}%"></div>`).join('');
  const z=c.zoom;
- $('zOn').textContent=c.zoomOn?'Zoom açık':'Zoom kapalı';$('zOn').classList.toggle('on',!!c.zoomOn);
+ $('zOn').textContent=c.zoomOn?'Açık':'Kapalı';$('zOn').classList.toggle('on',!!c.zoomOn);
  $('zmk').hidden=!(c.zoomOn&&z);if(z)$('zmk').style.left=(z.at/W*100)+'%';
- $('zAt').textContent=z?('Zoom anı '+f1(z.at)+' sn'):'Zoom anı seçilmedi';
+ $('zAt').textContent=z?(f1(z.at)+'. saniyede başlar.'):'';
  $('zSize').value=Math.round((z?.w||.35)*100);
  $('vol').value=c.vol??100;$('volv').textContent=c.vol??100;
  $('spd').value=String(c.spd||1);$('tr').value=c.trans||'static';
  if(document.activeElement!==$('lbl'))$('lbl').value=c.label||'';
  if(document.activeElement!==$('kn'))$('kn').value=c.kanal??(c.ch||'').toUpperCase();
  const ins=s=>s[1]>c.inn&&s[0]<c.out;
- $('subs').innerHTML=(c.subs||[]).length?(c.subs.map((s,i)=>`<p data-t="${s[0]}" class="${ins(s)?'inr':''}"><span>${f1(s[0])}</span>${esc(s[2])}</p>`).join('')):'<p>Bu klipte yazıya dökülmüş konuşma yok.</p>';
+ $('subs').innerHTML=(c.subs||[]).length?(c.subs.map((s,i)=>`<p data-t="${s[0]}" class="${ins(s)?'inr':''}"><span>${f1(s[0])}</span>${esc(s[2])}</p>`).join('')):'<p>Bu klipte yazı yok.</p>';
  drawZ();
 }
 function drawZ(){
@@ -279,7 +251,6 @@ function seqPlay(i){
 }
 v.addEventListener('timeupdate',()=>{
  const c=mode==='seq'?live()[seqI]:clips[sel];if(!c)return;
- $('clock').textContent=f1(v.currentTime)+' sn';
  $('ph').style.left=(v.currentTime/(c.dur||1)*100)+'%';
  applyZoom(c,v.currentTime);
  if(mode&&v.currentTime>=c.out){if(mode==='seq'){v.pause();fx(c.trans||'static');seqPlay(seqI+1)}else{v.pause();mode=''}}
@@ -307,15 +278,14 @@ document.addEventListener('click',e=>{
  if(b.dataset.mv){e.stopPropagation();const id=b.closest('[data-id]').dataset.id;move(id,+b.dataset.mv);return}
  if(b.dataset.t!==undefined&&sel){v.currentTime=+b.dataset.t;return}
  if(b.dataset.n&&sel){const[k,d]=b.dataset.n.split(',');const c=clips[sel];if(k==='in')c.inn=Math.max(0,Math.min(c.out-.5,c.inn+ +d));else c.out=Math.min(c.dur,Math.max(c.inn+.5,c.out+ +d));save(sel,{inn:c.inn,out:c.out});v.currentTime=k==='in'?c.inn:Math.max(c.inn,c.out-1.5);drawAll();return}
- if(b.dataset.id&&!b.closest('button')&&b.tagName!=='BUTTON'){select(b.dataset.id);if(innerWidth<960)$('ed').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.dataset.id&&!b.closest('button')&&b.tagName!=='BUTTON'){select(b.dataset.id);if(b.classList.contains('it'))scrollTo({top:0,behavior:'smooth'});return}
 });
 function move(id,d){
  const S=sorted();const i=S.findIndex(c=>c.id===id),j=i+d;if(j<0||j>=S.length)return;
  [S[i],S[j]]=[S[j],S[i]];S.forEach((c,k)=>{if(c.sira!==k){c.sira=k;save(c.id,{sira:k})}});drawAll();
 }
-$('bPlay').onclick=playClip;
-$('bSeq').onclick=()=>{const L=live();if(!L.length)return;const k=Math.max(0,L.findIndex(c=>c.id===sel));seqPlay(k)};
-$('bStop').onclick=()=>{mode='';v.pause()};
+$('bPlay').onclick=()=>{if(!v.paused&&mode){mode='';v.pause();return}playClip()};
+$('bSeq').onclick=()=>{if(!v.paused&&mode==='seq'){mode='';v.pause();return}const L=live();if(!L.length)return;const k=Math.max(0,L.findIndex(c=>c.id===sel));seqPlay(k)};
 $('inNow').onclick=()=>{const c=clips[sel];if(!c)return;c.inn=Math.min(Math.round(v.currentTime*10)/10,c.out-.5);save(sel,{inn:c.inn});drawAll()};
 $('outNow').onclick=()=>{const c=clips[sel];if(!c)return;c.out=Math.max(Math.round(v.currentTime*10)/10,c.inn+.5);save(sel,{out:c.out});drawAll()};
 $('bOn').onclick=()=>{const c=clips[sel];save(sel,{on:c.on===false});drawAll()};
@@ -338,12 +308,12 @@ $('kn').oninput=e=>{save(sel,{kanal:e.target.value});overlay(clips[sel])};
 $('del').onclick=()=>{$('delq').hidden=false};
 $('delN').onclick=()=>{$('delq').hidden=true};
 $('delY').onclick=async()=>{const id=sel;$('delq').hidden=true;delete clips[id];sel=null;v.removeAttribute('src');v.dataset.src='';drawAll();if(db)try{await db.doc('klipler/'+id).delete()}catch(e){setSt('Silinemedi')}};
-$('bDone').onclick=async()=>{if(!db)return;try{await db.doc('ayar/proje').set({hazir:Date.now(),klipSayisi:live().length});$('doneMsg').textContent='Tamam. Şimdi sohbette "render et" yaz.'}catch(e){$('doneMsg').textContent='Kaydedilemedi'}};
+$('bDone').onclick=async()=>{if(!db)return;try{await db.doc('ayar/proje').set({hazir:Date.now(),klipSayisi:live().length});$('doneMsg').textContent='Kaydedildi. Şimdi bana "render et" yaz.'}catch(e){$('doneMsg').textContent='Kaydedilemedi'}};
 $('bUp').onclick=()=>$('up').click();
 $('up').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
- if(!assets){$('upmsg').textContent='Bu görünümde video yükleme kapalı.';return}
- $('upmsg').textContent='Yükleniyor: '+f.name+'…';
+ if(!assets){$('upmsg').hidden=false;$('upmsg').textContent='Bu görünümde video yükleme kapalı.';return}
+ $('upmsg').hidden=false;$('upmsg').textContent='Yükleniyor: '+f.name+'…';
  try{
   const r=await assets.upload(f);
   const d=await new Promise(res=>{const t=document.createElement('video');t.preload='metadata';t.onloadedmetadata=()=>res(t.duration||10);t.onerror=()=>res(10);t.src=r.url});

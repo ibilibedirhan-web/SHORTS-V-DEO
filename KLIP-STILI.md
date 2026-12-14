@@ -142,3 +142,11 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 - Kaynak: o haftanın Kick klipleri (eray, rraenee, hype, wtcn, ebonivon, jahrein, elraenn; sort=view time=week) + Eray VOD'larındaki hamam böceği react'leri. Haftanın Short'ları da bölümde tekrar kullanılabilir.
 - GTA 6 klipleri çoğunlukla çıplaklık/cinsel sahne içeriyor: kare kare kontrol et, ELE. Siyasi (15 Temmuz, FETÖ, idam vb.) ELE. Küfürlü son cümleleri kelime zamanından kes.
 - Araçlar ve ayrıntı: kliplink/uzun/README.md.
+
+### Pilot geri bildirimi ve kurgu masası (14.12)
+- Kullanıcı pilotu beğenmedi: **ağır çekim gereksiz**, sahneler çok hızlı geçiyor, olayın girişi yok, komik değil, bir anda kesiliyor. Yukarıdaki "rewind + slow-mo replay" kuralı İPTAL.
+- Yeni kural: her an **olayın başından** (en az 3 sn bağlam) başlar, sonunda tepkiyi bitirmeden kesilmez; ağır çekim yok; hız normal.
+- Kurgu artık kullanıcının elinde: **Kurgu masası** artifact'i https://claude.ai/artifact/3ScoNFXdP4cSBKdraw997C (kaynak: kliplink/uzun/kurgu-masasi.html).
+  - Her klip `klipler/<id>` belgesinde: sira, on, inn/out (kaynak saniyesi), spd, vol, zoomOn, zoom{at,x,y,w normalize}, trans (static/cut/black/fade), label, kanal, src, crop.
+  - Önizleme vekilleri 640x360 asset olarak yüklü (tam kaynak klip, kullanıcı başı/sonu uzatabilsin).
+  - Kullanıcı "render et" deyince: ArtifactData list `klipler` out_dir ile indir, `python3 kliplink/uzun/render_edl.py <klasör>/klipler cikti.mp4`. Kullanıcının yüklediği videolar (asset alanı) önce `Artifact read path=<asset id>` ile `<klasör>/klipler/dl/<asset>.mp4` olarak indirilir.

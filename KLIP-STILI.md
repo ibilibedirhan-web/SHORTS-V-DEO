@@ -150,3 +150,8 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
   - Her klip `klipler/<id>` belgesinde: sira, on, inn/out (kaynak saniyesi), spd, vol, zoomOn, zoom{at,x,y,w normalize}, trans (static/cut/black/fade), label, kanal, src, crop.
   - Önizleme vekilleri 640x360 asset olarak yüklü (tam kaynak klip, kullanıcı başı/sonu uzatabilsin).
   - Kullanıcı "render et" deyince: ArtifactData list `klipler` out_dir ile indir, `python3 kliplink/uzun/render_edl.py <klasör>/klipler cikti.mp4`. Kullanıcının yüklediği videolar (asset alanı) önce `Artifact read path=<asset id>` ile `<klasör>/klipler/dl/<asset>.mp4` olarak indirilir.
+
+### Kurulu ek beceriler ve araçlar (14.12)
+- `.claude/skills/`: watch (claude-video), hyperframes + hyperframes-cli/registry, media-use, remotion-to-hyperframes, reverse-any-video, slideshow, figma, style-sampling (heygen-com/hyperframes, Apache-2.0), cartoon-3d-short (mromidev/claude-animated-shorts, MIT; başka kanalın kare/sheet görselleri alınmadı).
+- Araçlar repoda beceri değil, konteynere kurulu: ffmpeg 6.1, yt-dlp (pip ile güncel tutulur), openai-whisper + faster-whisper. Konteyner yenilenirse `pip install -U yt-dlp openai-whisper` tekrar gerekebilir.
+- YouTube indirmeleri bu sunucuda "bot" doğrulamasına takılıyor; YouTube kaynakları için kullanıcıdan ekran kaydı iste.

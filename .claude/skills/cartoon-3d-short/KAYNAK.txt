@@ -1,0 +1,1 @@
+github.com/mromidev/claude-animated-shorts commit e3b817b6afc6cd413466d43f11ba31209e034bbf; references/frames ve sheets (başka kanalın kareleri) alınmadı

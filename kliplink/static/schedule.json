@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T08:23:30+00:00",
+  "updated": "2026-12-14T15:57Z",
   "slots": [
     "13:00",
     "18:30",
@@ -622,6 +622,16 @@
       "platform": "YouTube Shorts + TikTok + Instagram",
       "kick_clip": "VOD 13.12 ~03:02 TR (14.12 gece)",
       "note": "react düzeni, başlıksız, 16 sn; market klibi kullanıcı beğenmedi, değiştirildi; imalı son cümle kesildi"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "20:30",
+      "title": "Eray yapay zeka hamam böceği: Ağlat beni aşkım",
+      "streamer": "Eray",
+      "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
+      "platform": "YouTube Shorts + TikTok + Instagram",
+      "kick_clip": "VOD 13.12 ~03:01 TR (14.12 gece)",
+      "note": "react düzeni, başlıksız, 10 sn; yatak + acılı yemek pişiren böcek"
     }
   ],
   "analyst": [

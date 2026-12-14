@@ -134,3 +134,11 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 - 2026-12-01 · Küfürleri bipleme/bulanıklaştırma YAPMA: espri küfürdeyse doğal kalsın (hamam böceği klipleri düzeltmesi).
 - 2026-12-01 · Kullanıcının özellikle istediği anlarda (ör. Among Us YouTube ders) 20 sn sınırına takılma, olayın tamamını hızlandırmadan ver.
 - Eray TikTok Live Studio'dan yayın yapınca: üstte ayrı kamera YOK (görüntü zaten kamera). Üstte KICK.COM/ERAY bandı + kırmızı isimli başlık, altında TikTok önizlemesi/PK kutusu büyük, arka plan blur (/tmp/claude-0/nc.sh).
+
+## Uzun video: "Gülersen Kaybedersin" (haftalık, kullanıcı onayladı 14.12)
+- Pilot izlendi ve onaylandı; format **haftalık bölüm**. Hedef 8-10 dk, yatay 16:9 1080p60. Shorts aynen devam ediyor.
+- Ekranda SADECE her anın sol alt köşesinde KICK.COM/KANAL etiketi. Başlık, sayaç, filigran, altyazı YOK. Sade.
+- "Alışılmışın dışında" kurgu: en iyi anın ağır çekim tekrarıyla soğuk açılış + 0.5 sn siyah; anlar arasında TV karıncası "kanal değiştirme" geçişi; espri anında yayıncının kamerasına sert zoom; en iyi 5-6 anda geri sarma + ağır çekim kalın sesli tekrar; hafiften güçlüye sıralama, en güçlü an (genelde Eray hamam böceği) en sonda.
+- Kaynak: o haftanın Kick klipleri (eray, rraenee, hype, wtcn, ebonivon, jahrein, elraenn; sort=view time=week) + Eray VOD'larındaki hamam böceği react'leri. Haftanın Short'ları da bölümde tekrar kullanılabilir.
+- GTA 6 klipleri çoğunlukla çıplaklık/cinsel sahne içeriyor: kare kare kontrol et, ELE. Siyasi (15 Temmuz, FETÖ, idam vb.) ELE. Küfürlü son cümleleri kelime zamanından kes.
+- Araçlar ve ayrıntı: kliplink/uzun/README.md.

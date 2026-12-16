@@ -155,3 +155,7 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 - `.claude/skills/`: watch (claude-video), hyperframes + hyperframes-cli/registry, media-use, remotion-to-hyperframes, reverse-any-video, slideshow, figma, style-sampling (heygen-com/hyperframes, Apache-2.0), cartoon-3d-short (mromidev/claude-animated-shorts, MIT; başka kanalın kare/sheet görselleri alınmadı).
 - Araçlar repoda beceri değil, konteynere kurulu: ffmpeg 6.1, yt-dlp (pip ile güncel tutulur), openai-whisper + faster-whisper. Konteyner yenilenirse `pip install -U yt-dlp openai-whisper` tekrar gerekebilir.
 - YouTube indirmeleri bu sunucuda "bot" doğrulamasına takılıyor; YouTube kaynakları için kullanıcıdan ekran kaydı iste.
+
+### Ders (16.12): 180 sn'lik klipleri atlama
+- Eray'ın Goose Goose Duck sonrası Flomore rage tekrarını izleyip koptuğu an, "2027 ⏳" adlı 180 sn'lik bir klibin içindeydi; başlığı anlamsız diye taranmamıştı.
+- Tarama yaparken 180 sn'lik "uzun" klipleri de indir ve dök; özellikle oyun bitişi / geçiş anlarında yayıncının bir şeyi tekrar izleyip güldüğü tepki anlarını ara.

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:30:00Z",
+ "updated": "2026-12-17T14:10:00Z",
  "slots": [
   "13:00",
   "18:30",
@@ -719,6 +719,16 @@
    "title": "Eray BF5'in Mısır İngilizcesine koptu",
    "kick_clip": "clip_01MA1XZG13V6T3J018D2H7NRS4",
    "note": "16.12 yayını, Mısır vlog react (otel resepsiyonu 'I'm dream printer'); klip 0-22 sn; içerikteki kamera bulanıklaştırıldı",
+   "streamer": "Eray",
+   "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
+   "platform": "YouTube Shorts + TikTok + Instagram"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "13:00",
+   "title": "Eray Mısır'da BF5'i yerli sandılar",
+   "kick_clip": "VOD 16.12 (kullanıcı ekran kaydı, McDonald's 'Türk müsün')",
+   "note": "kullanıcının ekran kaydı 24 sn; Eray kamerası 300px kaynaktan büyütüldü; ~9 sn'de 1 sn oynatıcı simgesi görünüyor",
    "streamer": "Eray",
    "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
    "platform": "YouTube Shorts + TikTok + Instagram"

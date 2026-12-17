@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T09:10:00Z",
+ "updated": "2026-12-17T09:50:00Z",
  "slots": [
   "13:00",
   "18:30",
@@ -700,6 +700,16 @@
    "kick_clip": "clip_01M9XSCV9YPQ1Y7VDRDJ3BXK2Q",
    "note": "klip 2.5-15 sn, 12.5 sn; korku oyunu, Elraenn/Cordyceps aynı lobide",
    "streamer": "RRaenee",
+   "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
+   "platform": "YouTube Shorts + TikTok + Instagram"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "21:30",
+   "title": "Eray hamam böceğinin taktiğine bak",
+   "kick_clip": "clip_01M9RE7EBDF2NJG9ZGR6WD07F9",
+   "note": "13.12 yayını, sigara içen AI hamam böceği; klip 10-29.2 sn, 19 sn, küfür bip; kullanıcı acil istedi",
+   "streamer": "Eray",
    "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
    "platform": "YouTube Shorts + TikTok + Instagram"
   }

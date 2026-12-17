@@ -159,3 +159,7 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 ### Ders (16.12): 180 sn'lik klipleri atlama
 - Eray'ın Goose Goose Duck sonrası Flomore rage tekrarını izleyip koptuğu an, "2027 ⏳" adlı 180 sn'lik bir klibin içindeydi; başlığı anlamsız diye taranmamıştı.
 - Tarama yaparken 180 sn'lik "uzun" klipleri de indir ve dök; özellikle oyun bitişi / geçiş anlarında yayıncının bir şeyi tekrar izleyip güldüğü tepki anlarını ara.
+
+### Not (17.12): Yayın kaydı (VOD) sayfası
+- Kick API'de VOD `source` boş görünse de kick.com/<kanal>/videos/<uuid> sayfası master.m3u8 veriyor; 1080p60 playlist'ten `ffmpeg -ss <sn> -i ... -t <sn> -c copy` ile istenen aralık alınabiliyor. Ekran kaydı yerine bunu kullan (kalite çok daha iyi).
+- Kick klip listesi API'si yeni kliplerde boş dönebiliyor; kick.com/<kanal>/clips sayfasından ID'ler, klip sayfasından playlist.m3u8 alınır.

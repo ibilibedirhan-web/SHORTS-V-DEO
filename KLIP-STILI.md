@@ -169,3 +169,8 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 - Son sahneyi erken kesme: gülme/veda bittikten sonra 2-3 sn pay bırak.
 - Başlıkta kullanıcının verdiği metni harfiyle kullan. Eray'ın o arkadaşı "KF" diye geçer.
 - Özel gün / tanıtım edit'i: kişiler arka plandan kesilir, dev isim arkada, renkli zemin, ritme kesme (`araclar/cut.py` + `araclar/ny2.py`). Havai fişekli geri sayım beğenilmedi.
+
+## Uzun video (yatay) kuralları
+- Komik anda zoom kare ortasına değil DİREKT YÜZE vurur: 0,1 sn'de sert giriş, yüzü takip, 1,5 sn sonra sert kesmeyle geri dönüş (`araclar/uz2.py`).
+- @raynaxclips yazısı yok; sadece saydam logo videonun ortasında (zoom sırasında daha saydam).
+- İzleme/tepki klibi yok: oyun, chat, arkadaş ortamı, IRL. Klipler güncel olmalı.

@@ -21,7 +21,7 @@ def g(f):
     elif f[3]=='v': k=int(f[4:6]);A=['-i',f'uv/c{k:02d}.mp4'];T0=[z[0] for z in Z.get(k,[]) if z[0]+.5<n/30-.3]
     a=np.frombuffer(subprocess.run(['ffmpeg','-v','error',*A,'-vn','-ac','2','-ar','48000','-f','s16le','-'],capture_output=True).stdout,'<i2').reshape(-1,2)[:m]
     a=np.concatenate([a,np.zeros((m-len(a),2),'<i2')])
-    for t in T0: a=vur(a,t)
+    # vurus sesi yok (istek)
     return n,a
 with T(4) as e: R=list(e.map(g,L))
 w=wave.open('uv/ses.wav','wb');w.setparams((2,2,48000,0,'NONE',''));[w.writeframes(a.tobytes()) for _,a in R];w.close()
@@ -31,6 +31,6 @@ for f,(n,_) in zip(L,R):
     if f=='uv/vb0.mp4': B.append((0,'Açılış'))
     if f[3]=='v' and f[4]!='b': i=C[int(f[4:6])][0];B.append((t,rn(i),i))
     t+=n/30
-json.dump(B,open('uv/bolum.json','w'));O='/tmp/claude-0/s/421726882826/scratchpad/klipler/kick-komik-anlar-aralik-2026-v2.mp4'
+json.dump(B,open('uv/bolum.json','w'));O='/tmp/claude-0/s/421726882826/scratchpad/klipler/kick-komik-anlar-aralik-2026-v3.mp4'
 print(subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-i','uv/l.txt','-i','uv/ses.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',O],capture_output=True,text=True).stderr[-500:]);print('sure',t,t/60)
 for b in B: print(f'{int(b[0])//60:02d}:{int(b[0])%60:02d}',*b[1:])

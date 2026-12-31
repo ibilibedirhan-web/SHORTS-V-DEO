@@ -172,5 +172,6 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 
 ## Uzun video (yatay) kuralları
 - Komik anda zoom kare ortasına değil DİREKT YÜZE vurur: 0,1 sn'de sert giriş, yüzü takip, 1,5 sn sonra sert kesmeyle geri dönüş (`araclar/uz2.py`).
-- @raynaxclips yazısı yok; sadece saydam logo videonun ortasında (zoom sırasında daha saydam).
+- @raynaxclips yazısı yok; sadece KÜÇÜK saydam logo ÜST ORTADA (190 px). Tam ortaya büyük logo koyma.
+- Zoomlara vuruş ("güm") sesi ekleme.
 - İzleme/tepki klibi yok: oyun, chat, arkadaş ortamı, IRL. Klipler güncel olmalı.

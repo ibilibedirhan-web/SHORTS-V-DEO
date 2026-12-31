@@ -48,7 +48,7 @@ def kir(im,r):
     return o
 def bas(o): return subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','30','-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','23','-maxrate','4500k','-bufsize','9000k','-pix_fmt','yuv420p','-video_track_timescale','30000',o],stdin=subprocess.PIPE)
 def isle(k,a,D,zs,o,tag,wipe):
-    n=round(D*30);base=BAZ.get(k,(0,0,W,H));Y=izle(k,zs,a);LG=rgba('uv/logo.png',400);p=oku(k,a,D);e=bas(o);im=None
+    n=round(D*30);base=BAZ.get(k,(0,0,W,H));Y=izle(k,zs,a);LG=rgba('uv/logo.png',190);p=oku(k,a,D);e=bas(o);im=None
     if tag: TG=rgba(f'uv/t_{C[k][0]}.png')
     if wipe: WP=rgba('uv/wipe.png')
     for j in range(n):
@@ -62,7 +62,7 @@ def isle(k,a,D,zs,o,tag,wipe):
                 h=y[2]*(1-.10*u/N);w=h*16/9;x=min(max(cx-w/2,0),W-w);yy=min(max(cy-h*.50,0),H-h);g=(.45,.85,1.0)[u] if u<3 else 1
                 if 3<=u<9: s=(9-u)*h*.0045;sx,sy=s*(1 if u%2 else -1),s*(1 if u%4<2 else -1)
                 r=(base[0]+(x-base[0])*g+sx,base[1]+(yy-base[1])*g+sy,base[2]+(w-base[2])*g,base[3]+(h-base[3])*g);r=(min(max(r[0],0),W-r[2]),min(max(r[1],0),H-r[3]),r[2],r[3])
-        c=kir(im,r);zoom=r is not base;yapis(c,LG,W//2-200,H//2-LG.shape[0]//2,.11 if zoom else .24)
+        c=kir(im,r);zoom=r is not base;yapis(c,LG,W//2-LG.shape[1]//2,26,.34)
         if tag and .3<=t<4.3 and not zoom:
             s=1-(1-min(1,(t-.3)/.4))**3;X=-TG.shape[1]+(TG.shape[1]+48)*s
             if t>3.9: X=48-(TG.shape[1]+60)*min(1,(t-3.9)/.35)**2

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T08:55:00Z",
+  "updated": "2026-12-31T15:50:00Z",
   "slots": [
     "13:00",
     "18:30",
@@ -109,20 +109,20 @@
     },
     {
       "date": "2026-11-23",
-      "time": "18:30",
-      "title": "Berkcan Güven chat'in sorusunu Eray'a sordu, ortam bir anda dondu 😂",
-      "streamer": "Eray",
-      "status": "kullanıcı paylaşacak",
-      "kick_clip": "vod 139564279 @27949s",
-      "platform": "TikTok + Instagram (kullanıcı)"
-    },
-    {
-      "date": "2026-11-23",
       "time": "13:00",
       "title": "Berkcan Güven yayından ayrılırken ekip ayakta alkışladı 👏",
       "streamer": "Eray",
       "status": "kullanıcı paylaşacak",
       "kick_clip": "vod 139564279 @29211s",
+      "platform": "TikTok + Instagram (kullanıcı)"
+    },
+    {
+      "date": "2026-11-23",
+      "time": "18:30",
+      "title": "Berkcan Güven chat'in sorusunu Eray'a sordu, ortam bir anda dondu 😂",
+      "streamer": "Eray",
+      "status": "kullanıcı paylaşacak",
+      "kick_clip": "vod 139564279 @27949s",
       "platform": "TikTok + Instagram (kullanıcı)"
     },
     {
@@ -141,15 +141,6 @@
       "streamer": "Eray",
       "status": "hazır (kullanıcı paylaşacak)",
       "kick_clip": "vod 139782323 @1709s",
-      "platform": "TikTok + Instagram (kullanıcı)"
-    },
-    {
-      "date": "2026-11-24",
-      "time": "12:30",
-      "title": "Eray robot köpeği görünce koltuktan fırladı 🐕😂",
-      "streamer": "Eray",
-      "status": "hazır (kullanıcı paylaşacak)",
-      "kick_clip": "vod 139782323 @2506s",
       "platform": "TikTok + Instagram (kullanıcı)"
     },
     {
@@ -181,6 +172,15 @@
       "ig_views": 164,
       "ig_watch_pct": 44,
       "checked": "2026-11-26"
+    },
+    {
+      "date": "2026-11-24",
+      "time": "12:30",
+      "title": "Eray robot köpeği görünce koltuktan fırladı 🐕😂",
+      "streamer": "Eray",
+      "status": "hazır (kullanıcı paylaşacak)",
+      "kick_clip": "vod 139782323 @2506s",
+      "platform": "TikTok + Instagram (kullanıcı)"
     },
     {
       "date": "2026-11-25",
@@ -265,16 +265,6 @@
     },
     {
       "date": "2026-11-28",
-      "time": "23:00",
-      "title": "Kendine Müzisyen aslan arayan komandolara güldü 😂",
-      "streamer": "Kendine Müzisyen",
-      "status": "hazır (kullanıcı paylaşacak)",
-      "kick_clip": "vod 139870720 @3643s",
-      "platform": "TikTok + Instagram (kullanıcı)",
-      "note": "gündem denemesi, asker hassasiyeti"
-    },
-    {
-      "date": "2026-11-28",
       "time": "22:30",
       "title": "Eray 6 yıl önceki tweetini okudu 😂",
       "streamer": "Eray",
@@ -282,6 +272,16 @@
       "kick_clip": "canlı 140787296 ~20:48",
       "platform": "TikTok + Instagram (kullanıcı)",
       "note": "canlı takip, chat gülme zirvesi"
+    },
+    {
+      "date": "2026-11-28",
+      "time": "23:00",
+      "title": "Kendine Müzisyen aslan arayan komandolara güldü 😂",
+      "streamer": "Kendine Müzisyen",
+      "status": "hazır (kullanıcı paylaşacak)",
+      "kick_clip": "vod 139870720 @3643s",
+      "platform": "TikTok + Instagram (kullanıcı)",
+      "note": "gündem denemesi, asker hassasiyeti"
     },
     {
       "date": "2026-11-29",
@@ -314,16 +314,6 @@
       "note": "chat gülme zirvesi"
     },
     {
-      "date": "2026-11-30",
-      "time": "13:00",
-      "title": "Eray ekipte iltifat yarışı başladı 😂",
-      "streamer": "Eray",
-      "status": "kullanıcı paylaştı",
-      "kick_clip": "canlı 140787296 ~19:41",
-      "platform": "TikTok + Instagram (kullanıcı)",
-      "note": "chat gülme zirvesi"
-    },
-    {
       "date": "2026-11-29",
       "time": "23:00",
       "title": "Eray eski videoyu görünce gülme krizine girdi 😂",
@@ -332,6 +322,16 @@
       "kick_clip": "clip_01M8HMV1QQVZHXB558YA5K4ZX8",
       "platform": "TikTok + Instagram (kullanıcı)",
       "note": "28 Kasım yayını; akşam rutini bugüne aldı (bugün yeni yayın yok)"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "13:00",
+      "title": "Eray ekipte iltifat yarışı başladı 😂",
+      "streamer": "Eray",
+      "status": "kullanıcı paylaştı",
+      "kick_clip": "canlı 140787296 ~19:41",
+      "platform": "TikTok + Instagram (kullanıcı)",
+      "note": "chat gülme zirvesi"
     },
     {
       "date": "2026-11-30",
@@ -805,7 +805,17 @@
     },
     {
       "date": "2026-12-31",
-      "time": "23:00",
+      "time": "23:30",
+      "title": "Yayıncılardan yeni yıl dilekleri",
+      "kick_clip": "derleme",
+      "note": "v2, Kullanıcı paylaşacak",
+      "streamer": "karma",
+      "status": "hazır (kullanıcı paylaşacak)",
+      "platform": "YouTube Shorts + TikTok + Instagram"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "00:00",
       "title": "2026'da bizi en çok kim güldürdü? (2027 edit)",
       "kick_clip": "Derleme (araclar/ny2.py)",
       "note": "Kullanıcı paylaşacak",
@@ -832,6 +842,16 @@
       "streamer": "eray",
       "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
       "platform": "YouTube Shorts + TikTok + Instagram"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "19:30",
+      "title": "Kick Komik Anlar, Aralık 2026 (16 dk)",
+      "kick_clip": "derleme, 41 klip",
+      "note": "v3; önce liste dışı yükle, telif kontrolü",
+      "streamer": "karma",
+      "status": "hazır (kullanıcı paylaşacak)",
+      "platform": "YouTube uzun video"
     },
     {
       "date": "2027-01-01",

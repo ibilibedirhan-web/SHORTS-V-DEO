@@ -62,8 +62,8 @@ def parca(q):
 def duzen(src):
     J={r['id']:r for r in json.load(open('uv/pj.json'))};O={};lg=dict(w=190,a=34,x=50,y=3)
     if os.path.isdir(src):
-        for f in glob.glob(src+'/**/*.json*',recursive=True):
-            for s in ([json.loads(l) for l in open(f) if l.strip()] if f.endswith('l') else [json.load(open(f))]):
+        for f in [f for f in glob.glob(src+'/**/*',recursive=True) if f.endswith(('.json','.jsonl','.txt'))]:
+            for s in ([json.loads(l) for l in open(f) if l.strip()] if f.endswith(('l','.txt')) else [json.load(open(f))]):
                 d=s.get('data',s);i=s.get('id') or os.path.basename(f).split('.')[0]
                 if i=='logo': lg.update({x:d[x] for x in lg if x in d})
                 elif i[0]=='k' and i[1:3].isdigit(): O[i]=d

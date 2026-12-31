@@ -163,3 +163,9 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 ### Not (17.12): Yayın kaydı (VOD) sayfası
 - Kick API'de VOD `source` boş görünse de kick.com/<kanal>/videos/<uuid> sayfası master.m3u8 veriyor; 1080p60 playlist'ten `ffmpeg -ss <sn> -i ... -t <sn> -c copy` ile istenen aralık alınabiliyor. Ekran kaydı yerine bunu kullan (kalite çok daha iyi).
 - Kick klip listesi API'si yeni kliplerde boş dönebiliyor; kick.com/<kanal>/clips sayfasından ID'ler, klip sayfasından playlist.m3u8 alınır.
+
+## Kullanıcı kuralları (2026-12-31)
+- **Hamam böceği videolarına başlık KONMAZ** (beyaz kart yok; sadece KICK barı + @raynaxclips).
+- Son sahneyi erken kesme: gülme/veda bittikten sonra 2-3 sn pay bırak.
+- Başlıkta kullanıcının verdiği metni harfiyle kullan. Eray'ın o arkadaşı "KF" diye geçer.
+- Özel gün / tanıtım edit'i: kişiler arka plandan kesilir, dev isim arkada, renkli zemin, ritme kesme (`araclar/cut.py` + `araclar/ny2.py`). Havai fişekli geri sayım beğenilmedi.

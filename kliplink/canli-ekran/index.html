@@ -1,67 +1,20 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><title>Raynax canlı ekran</title>
-<meta name="claude:search" content="Raynax Clips için canlı çalışma ekranı. Claude'un o an yaptığı işi, yüzdesini, adımlarını, son video karesini ve saatli kayıtları gösterir. Kırmızı beyaz, büyük monitörlü bir izleme sayfası; ilerleme takip paneli.">
+<html lang="tr"><head><meta charset="utf-8"><title>Raynax canlı kurgu</title>
+<meta name="claude:search" content="Raynax Clips için koyu renkli, Premiere Pro benzeri canlı kurgu ekranı. Program monitörü, zaman çizelgesi, klip kesme, yüze zoom ve logo ayarları var. Kişi klipleri düzenler, Claude'a istek gönderir ve onun ne yaptığını canlı izler. Video düzenleyici, kurgu masası.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
-<style>
-:root{--red:#c4121f;--deep:#8f0a15;--ink:#17090b;--paper:#fff;--go:#3ddc4b}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:var(--red);color:var(--paper);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1240px;margin:auto;padding:16px max(16px,4vw) 40px}
-header{display:flex;align-items:center;gap:14px;justify-content:space-between}
-header img{width:112px;height:auto;display:block}
-#hal{display:flex;align-items:center;gap:9px;background:var(--ink);padding:9px 15px;border-radius:99px;font-weight:700}
-#hal i{width:11px;height:11px;border-radius:50%;background:#8a7a7c}
-#hal.on i{background:var(--go);animation:p 1.6s infinite}@keyframes p{50%{opacity:.25}}
-h1{font-weight:900;font-size:clamp(30px,5.2vw,50px);line-height:1.05;margin:20px 0 6px;text-wrap:balance}
-#alt{margin:0 0 18px;max-width:65ch}
-.g{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
-.tv{background:var(--ink);border-radius:22px;padding:14px 14px 0;box-shadow:0 14px 0 var(--deep)}
-#ek{aspect-ratio:16/9;border-radius:10px;background:#2a1215;overflow:hidden;display:grid;place-items:center;text-align:center}
-#ek img{width:100%;height:100%;object-fit:contain;display:block}
-#ek p{padding:20px;margin:0}
-.cu{display:flex;align-items:center;gap:14px;padding:14px 4px 16px}
-#yz{font-weight:900;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
-.cu div{flex:1;height:14px;border-radius:9px;background:#4a2126;overflow:hidden}
-#cb{display:block;height:100%;width:0;background:var(--go);transition:width .6s}
-h2{font-size:21px;font-weight:700;margin:0 0 10px}
-ol,ul{list-style:none;margin:0;padding:0}
-.ad{background:var(--paper);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 14px 0 var(--deep)}
-.ad li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;color:#6b5a5c}
-.ad li+li{border-top:1px solid #eadfe0}
-.ad svg{flex:none;width:24px;height:24px}
-.ad .b{color:var(--ink)}.ad .s{color:var(--red);font-weight:700}
-section{margin-top:44px}
-#kay li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid #e0525c}
-#kay time{font-weight:700;font-variant-numeric:tabular-nums}
-@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr);gap:34px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><div class="w">
-<header><img src="logo.png" alt="Raynax Clips"><div id="hal" role="status"><i></i><span id="ht">Bağlanıyor</span></div></header>
-<h1 id="is">Bağlanıyor</h1><p id="alt"></p>
-<div class="g"><div class="tv"><div id="ek"><p>Son kare burada görünecek.</p></div><div class="cu"><span id="yz">%0</span><div><span id="cb"></span></div></div></div>
-<div class="ad"><h2>Adımlar</h2><ol id="adim"><li>Henüz adım yok.</li></ol></div></div>
-<section><h2>Neler yaptım</h2><ul id="kay"><li><span></span><span>Henüz kayıt yok.</span></li></ul></section>
-</div><script>
-{
-const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const ik={b:'<circle cx="12" cy="12" r="11" fill="#1f9d2e"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#fff" stroke-width="2.6"/>',s:'<circle cx="12" cy="12" r="9.5" fill="none" stroke="#c4121f" stroke-width="3"/><circle cx="12" cy="12" r="4" fill="#c4121f"/>',n:'<circle cx="12" cy="12" r="9.5" fill="none" stroke="#c9b8ba" stroke-width="2"/>'};
-let son=0,cal=false;
-const saat=ms=>new Date(ms).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
-function hal(){if(!son)return;const d=Math.max(0,Math.round((Date.now()-son)/60000));$('hal').className=cal?'on':'';$('ht').textContent=(cal?'Çalışıyor':'Bekliyor')+' · '+(d<1?'az önce':d<60?d+' dk önce':saat(son))}
-setInterval(hal,15000);
-function ciz(d){
- son=+d.zaman||0;cal=!!d.calisiyor;hal();$('is').textContent=d.is||'';$('alt').textContent=d.alt||'';
- const y=Math.max(0,Math.min(100,+d.yuzde||0));$('yz').textContent='%'+y;$('cb').style.width=y+'%';
- if(typeof d.kare==='string'&&/^\/_blob\/[\w.-]+$/.test(d.kare)){const o=$('ek').querySelector('img');if(!o||o.getAttribute('src')!==d.kare){const i=el('img');i.alt=d.kareNot||'Videodan son kare';i.src=d.kare;$('ek').replaceChildren(i)}}
- $('adim').replaceChildren(...(Array.isArray(d.adimlar)?d.adimlar:[]).map(a=>{const c=ik[a.d]?a.d:'n',l=el('li',c),s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('role','img');s.setAttribute('aria-label',{b:'Bitti',s:'Şu an',n:'Sırada'}[c]);s.innerHTML=ik[c];l.append(s,el('span','',a.ad));return l}));
-}
-function kay(s){if(s.docs.length)$('kay').replaceChildren(...s.docs.map(x=>{const d=x.data(),l=el('li');l.append(el('time','',saat(+d.zaman)),el('span','',d.yazi));return l}))}
-const hata=()=>{if(!son){$('ht').textContent='Bağlanamadı';$('is').textContent='Ekrana bağlanamadım';$('alt').textContent='Claude hesabına girişli olduğundan emin ol, sonra sayfayı yenile.'}};
-(async()=>{
- const t=setTimeout(hata,15000),db=window.claude&&await claude.use('db');if(!db){hata();return}
- db.doc('panel/simdi').onSnapshot(s=>{if(s.exists){clearTimeout(t);ciz(s.data())}},hata);
- db.collection('kayit').orderBy('zaman','desc').limit(40).onSnapshot(kay,()=>{});
-})().catch(hata);
-}
-</script></body></html>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="stil.css"></head><body data-tab="claude">
+<header><img src="logo.png" alt="Raynax Clips"><div id="hal" role="status"><i></i><span id="ht">Bağlanıyor</span></div><span id="kayitli"></span><button id="geri" title="Geri al" aria-label="Geri al"><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5 5 0 010 10h-3"/></svg></button><button id="ileri" title="Yinele" aria-label="Yinele"><svg viewBox="0 0 24 24"><path d="M15 5l5 5-5 5M20 10H10a5 5 0 000 10h3"/></svg></button><button id="render" class="ana">Render al</button></header>
+<section id="cl" class="pane"><h2>Claude canlı</h2>
+<div id="kare"><p>Son kare burada görünecek.</p></div>
+<div id="isw"><b id="is">Bağlanıyor</b><span id="alt"></span><div class="cu"><div><span id="cb"></span></div><b id="yz">%0</b></div><ol id="adim"></ol></div>
+<ul id="akis"></ul>
+<form id="fr"><textarea id="yazi" rows="2" maxlength="1500" aria-label="Claude'a yaz" placeholder="Claude'a yaz"></textarea><div><button type="button" id="dur">Dur</button><button class="ana" id="gon">Gönder</button></div><p id="uyari" role="alert"></p></form></section>
+<main id="pr"><div id="mon"><div id="sah"><video id="v" playsinline preload="auto"></video><div id="etk"><b></b><span></span></div><img id="lg" src="logo.png" alt=""><div id="kutu" hidden><i></i></div><p id="yuk" hidden>Yükleniyor</p></div></div>
+<div id="tr"><span id="tc">00:00:00</span><div><button id="once" aria-label="Önceki klip"><svg viewBox="0 0 24 24"><path d="M18 5L8 12l10 7zM6 5v14"/></svg></button><button id="oyna" aria-label="Oynat"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><button id="sonra" aria-label="Sonraki klip"><svg viewBox="0 0 24 24"><path d="M6 5l10 7-10 7zM18 5v14"/></svg></button></div><span id="top">00:00:00</span></div></main>
+<nav id="tabs"><button data-t="claude">Claude</button><button data-t="klip">Klip ayarı</button><button data-t="liste">Klipler</button><button data-t="logo">Logo</button></nav>
+<section id="pk" class="pane"></section><section id="pli" class="pane"></section>
+<section id="plo" class="pane"><h2>Logo</h2><label>Boyut <output id="ow"></output><input type="range" id="lw" min="80" max="500" step="10"></label><label>Görünürlük <output id="oa"></output><input type="range" id="la" min="5" max="100" step="1"></label><label>Yatay yer <output id="ox"></output><input type="range" id="lx" min="0" max="100" step="1"></label><label>Dikey yer <output id="oy"></output><input type="range" id="ly" min="0" max="100" step="1"></label><p class="k">Logo tüm kliplerde aynı durur. Değişikliği monitörde hemen görürsün.</p></section>
+<section id="tl"><div id="ar"><button id="jilet" title="Buradan böl (C)"><svg viewBox="0 0 24 24"><path d="M6 4l12 16M18 4L6 20M12 2v3M12 19v3"/></svg>Böl</button><button id="zek" title="Buraya zoom ekle (Z)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>Zoom ekle</button><button id="sil" title="Klibi çıkar (Delete)"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>Çıkar</button><label id="ozl"><span>Ölçek</span><input type="range" id="olc" min="0" max="100" value="38" aria-label="Zaman çizelgesi ölçeği"></label></div>
+<div id="kay"><div id="ic"><div id="cet"></div><div id="iz"></div><div id="ib"><i></i></div></div></div></section>
+<script src="kurgu.js"></script></body></html>

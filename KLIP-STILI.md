@@ -175,3 +175,10 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 - @raynaxclips yazısı yok; sadece KÜÇÜK saydam logo ÜST ORTADA (190 px). Tam ortaya büyük logo koyma.
 - Zoomlara vuruş ("güm") sesi ekleme.
 - İzleme/tepki klibi yok: oyun, chat, arkadaş ortamı, IRL. Klipler güncel olmalı.
+
+### Canlı kurgu ekranı (31.12)
+- Adres: https://claude.ai/artifact/U5hxazvVpsBjdYT4hsqvXE (slug db4ef5dc-c231-4d84-9bc2-9cffc32ab7ad, kaynak kliplink/canli-ekran). Premiere tarzı; kullanıcı kesme, sıralama, zoom, ses ve logoyu kendi ayarlar.
+- Veritabanı: `panel/simdi` (Claude'un durumu: is, alt, yuzde, adimlar, kare, calisiyor, zaman), `kayit/*` (yapılanlar), `istek/*` (kullanıcının mesajları; durum bekliyor/yapiliyor/bitti + cevap, cevapZaman), `klip/*` (sadece değiştirilen klipler), `panel/logo`.
+- Kullanıcı ekrandan yazınca yorum olarak gelir ve oturumu uyandırır. İstek belgesini güncelle, işi yap, cevabı oraya da yaz.
+- "Render al": `klip` ve `panel` koleksiyonlarını dosyaya indir, `uz3.py <klasör> <çıktı.mp4>`; sadece değişen parçalar yeniden işlenir.
+- Her işte `panel/simdi` adım adım güncellenir.

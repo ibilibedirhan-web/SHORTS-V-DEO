@@ -182,3 +182,11 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 - Kullanıcı ekrandan yazınca yorum olarak gelir ve oturumu uyandırır. İstek belgesini güncelle, işi yap, cevabı oraya da yaz.
 - "Render al": `klip` ve `panel` koleksiyonlarını dosyaya indir, `uz3.py <klasör> <çıktı.mp4>`; sadece değişen parçalar yeniden işlenir.
 - Her işte `panel/simdi` adım adım güncellenir.
+
+## Hamam böceği videosu bulma (2027-01-01)
+- Sohbette "böcek" aramak İŞE YARAMAZ (bilinen 3 andan 0'ını buldu). Yayın karelerini görüntü modeliyle tara:
+  `dun.py` (kim yayında) → `b1.py` (yayın adresi) → `kt.py` (12 sn'de bir kare) → `cl2.py` (CLIP, tekrar kareleri atlar) → `ust.py` (en yüksek puanlıları göster).
+  Model dosyaları: huggingface Xenova/clip-vit-base-patch32 (vision/text quantized onnx + tokenizer.json) `clip/` klasörüne.
+- Böcek videoları genelde derlemelerde çıkar: The Pally, Madara Olduk, Eray'ın TikTok gezmeleri.
+- Aynı skeç farklı yayında tekrar izlenebiliyor; daha önce verilenle karşılaştır ("Baba para lazım" 14.12'de verildi).
+- Üçlü düzen (yayıncı / izlenen ekran / videodaki yayıncı, sonda böcek dikey) `hb6.py`.

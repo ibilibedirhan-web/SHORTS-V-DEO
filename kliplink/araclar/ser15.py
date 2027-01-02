@@ -18,10 +18,10 @@ a=['ffmpeg','-v','error','-y']
 for s,t in S:a+=['-ss',f'{s-B:.2f}','-t',str(t),'-i','src/u1.mp4']
 for p in ['bar','wm','t']+[f's{i}' for i in range(len(U))]:a+=['-loop','1','-i',f'seg/z_{p}.png']
 f=''.join(f'[{i}:v]fps=60,setpts=PTS-STARTPTS,format=yuv420p[v{i}];[{i}:a]aresample=48000,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={t-.03}:d=0.03[a{i}];' for i,(s,t) in enumerate(S))
-f+='[v0][a0][v1][a1][v2][a2]concat=n=3:v=1:a=1[v][a];[v]split[p][q];[p]crop=836:697:100:215,scale=1080:900:flags=lanczos[P];[q]crop=850:590:962:330,scale=170:118,gblur=sigma=5,scale=1080:750:flags=bicubic[Q];color=black:1080x1920:r=60[K];[K][P]overlay=0:0:shortest=1[x];[x][Q]overlay=0:1170[x0];'
+f+='[v0][a0][v1][a1][v2][a2]concat=n=3:v=1:a=1[v][a];[v]crop=836:1076:100:2,scale=1080:1390:flags=lanczos,split[P0][P1];[P1]crop=680:875:0:515,scale=1080:1390[P2];[P0][P2]overlay=0:0:enable=between(t\\,8.28\\,9.6)[P];color=0x15151a:1080x1920:r=60[K];[K][P]overlay=0:0:shortest=1[x0];'
 f+="[Q2]" if 0 else ''
-f+="[x0]drawbox=0:900:1080:270:0x15151a:fill[y];[y][3:v]overlay=0:900[y1];[y1][4:v]overlay=x='(W-w)/2+26*sin(t*1.3)':y='972+4*sin(t*2.1)'[y2];[y2][5:v]overlay=(W-w)/2:1030[z0];"
+f+="[x0][3:v]overlay=0:1390[y1];[y1][4:v]overlay=x='(W-w)/2+26*sin(t*1.3)':y='1464+4*sin(t*2.1)'[y2];[y2][5:v]overlay=(W-w)/2:1524[z0];"
 for i,q in enumerate(U):
-    o=off[q[0]]-S[q[0]][0];f+=f"[z{i}][{6+i}:v]overlay=0:680:enable='between(t,{q[1]+o:.2f},{q[2]+o:.2f})'[z{i+1}];"
+    o=off[q[0]]-S[q[0]][0];f+=f"[z{i}][{6+i}:v]overlay=0:1165:enable='between(t,{q[1]+o:.2f},{q[2]+o:.2f})'[z{i+1}];"
 f+=f"[z{len(U)}]fade=t=out:st={D-.15}:d=0.15[V];[a]loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={D-.15}:d=0.15[A]"
-subprocess.run(a+['-filter_complex',f,'-map','[V]','-map','[A]','-t',str(D),'-r','60','-c:v','libx264','-crf','18','-preset','superfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','out/ser15.mp4'],check=True,stdin=subprocess.DEVNULL);print('OK',D,Image.open('seg/z_t.png').size)
+subprocess.run(a+['-filter_complex',f,'-map','[V]','-map','[A]','-t',str(D),'-r','60','-c:v','libx264','-crf','18','-preset','superfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','out/ser17.mp4'],check=True,stdin=subprocess.DEVNULL);print('OK',D,Image.open('seg/z_t.png').size)

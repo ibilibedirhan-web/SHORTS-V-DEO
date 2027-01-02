@@ -32,7 +32,8 @@ function gulmeCiz(){const G=D.motor.gulme||[],m=Math.max(8,...G.map(g=>g[1])),o=
 const DURUM={hazirlaniyor:'Kesiliyor',render:'Video hazırlanıyor',hazir:'Hazır',hata:'Olmadı',taslak:'Taslak'};
 const ad=k=>k.bocek?'Hamam böceği · '+(k.kanal||'eray'):k.kurgu?.baslik?.replace(/[\[\]]/g,'')||(k.sozler?.length?'“'+k.sozler.slice(0,9).map(s=>s[2]).join(' ')+'…”':'Başlıksız kesit');
 async function kopya(m,n){try{await navigator.clipboard.writeText(m);soyle(n+' kopyalandı')}catch{soyle('Kopyalanamadı')}}
-function liste(){const f=$('suz').value,L=D.kesitler.filter(k=>f==='bocek'?k.bocek&&k.isaret!=='atildi':(k.isaret||'')===f);$('say').textContent=D.kesitler.filter(k=>!k.isaret&&k.durum==='hazir').length||'';
+let suz='';const secili=f=>D.kesitler.filter(k=>f==='bocek'?k.bocek&&k.isaret!=='atildi':(k.isaret||'')===f);
+function liste(){const f=suz,L=secili(f);for(const b of $('suz').children){b.setAttribute('aria-pressed',b.dataset.f===f);b.dataset.n=secili(b.dataset.f).length||''}$('say').textContent=D.kesitler.filter(k=>!k.isaret&&k.durum==='hazir').length||'';
   if(!L.length){$('liste').replaceChildren(el('p','not',f?'Burada bir şey yok.':'Henüz kesit yok. Canlı sekmesinden kes, ya da sohbet gülünce kendisi düşer.'));return}
   $('liste').replaceChildren(...L.map(k=>{const c=el('article','kart'+(k.durum==='hazir'?'':' is')),r=el('button','res'),i=el('div','ic'),g=el('div','dg'),B=(t,f,a)=>{const b=el('button',a,t);b.onclick=f;g.append(b)};
     if(k.kurgu)r.style.backgroundImage=`url("${url(k.id+'_p.jpg','&v='+(k.r||0))}")`;r.append(el('span','',k.dosya?'▶ '+Math.round(k.cikis)+' sn':'…'));r.ariaLabel='Videoyu izle';r.onclick=()=>k.dosya&&izle(k);
@@ -42,7 +43,7 @@ function liste(){const f=$('suz').value,L=D.kesitler.filter(k=>f==='bocek'?k.boc
     if(k.aciklama)B('Açıklamayı kopyala',()=>kopya(k.aciklama,'Açıklama'));if(k.yt)B('YouTube başlığı',()=>kopya(k.yt,'YouTube başlığı'));
     if(!k.isaret){if(k.dosya)B('Paylaştım',()=>is({tur:'isaret',kesit:k.id,isaret:'paylasildi'},'İşaretlendi'));B('Yedeğe al',()=>is({tur:'isaret',kesit:k.id,isaret:'yedek'},'Yedeğe alındı'));B('At',()=>is({tur:'isaret',kesit:k.id,isaret:'atildi'},'Atıldı'))}else B('Geri getir',()=>is({tur:'isaret',kesit:k.id,isaret:''},'Geri geldi'));
     c.append(r,i,g);return c}))}
-$('suz').onchange=liste;
+$('suz').onclick=e=>{const b=e.target.closest('button');if(b){suz=b.dataset.f;liste()}};
 function izle(k){$('pv').src=url(k.dosya);$('pen').showModal();$('pv').play().catch(()=>{})}
 $('kapat').onclick=()=>$('pen').close();$('pen').onclose=()=>{$('pv').pause();$('pv').removeAttribute('src');$('pv').load()};
 

@@ -12,7 +12,7 @@
   <h2>Hamam böceği radarı</h2><p class="not" id="radarn"></p><ul id="radar"></ul>
   <h2>Sohbet nerede güldü?</h2><p class="not">Son 15 dakika. Yüksek çubuğa dokun, o an kesilsin.</p><div id="gulme" role="group" aria-label="Sohbet gülme grafiği"></div>
 </section>
-<section id="s-kesit"><div class="satir"><h2>Kesitler</h2><select id="suz" aria-label="Hangileri görünsün"><option value="">Bekleyenler</option><option value="bocek">Hamam böceği</option><option value="yedek">Yedekler</option><option value="paylasildi">Paylaştıklarım</option><option value="atildi">Attıklarım</option></select></div><div id="liste"></div></section>
+<section id="s-kesit"><h2>Kesitler</h2><div id="suz" role="group" aria-label="Hangileri görünsün"><button data-f="" aria-pressed="true">Bekleyen</button><button data-f="yedek">Yedek</button><button data-f="bocek">Hamam böceği</button><button data-f="paylasildi">Paylaşılan</button><button data-f="atildi">Atılan</button></div><div id="liste"></div></section>
 <section id="s-kurgu"><p id="kbos" class="not">Düzenlemek için Kesitler'den birini aç.</p>
  <div id="masa" hidden>
   <div class="onizle"><canvas id="c" width="540" height="960"></canvas><video id="v" playsinline preload="auto"></video></div>

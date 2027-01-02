@@ -130,7 +130,9 @@ def yap_kes(j):
     if k['kimden']!='oto': yap_render(k);print('KESIT',i,k['kimden'],k['sebep'][:120],flush=True)
 def yap_render(k):
     i=k['id'];k['cikis']=render(k,k['kurgu'],f'{P}/d/{i}_son.mp4');n=k.get('r',0)+1;k['r']=n
-    k['dosya']=f'{i}_r{n}.mp4';os.replace(f'{P}/d/{i}_son.mp4',f"{P}/d/{k['dosya']}");yukle(f"{P}/d/{k['dosya']}");subprocess.run(['ffmpeg','-v','error','-y','-ss',str(k['cikis']*.4),'-i',f"{P}/d/{k['dosya']}",'-frames:v','1','-vf','scale=360:-2',f'{P}/d/{i}_p.jpg']);yukle(f'{P}/d/{i}_p.jpg');k['durum']='hazir';k.pop('hata',None);kaydet(k)
+    k['dosya']=f'{i}_r{n}.mp4';os.replace(f'{P}/d/{i}_son.mp4',f"{P}/d/{k['dosya']}");yukle(f"{P}/d/{k['dosya']}");subprocess.run(['ffmpeg','-v','error','-y','-ss',str(k['cikis']*.4),'-i',f"{P}/d/{k['dosya']}",'-frames:v','1','-vf','scale=360:-2',f'{P}/d/{i}_p.jpg']);yukle(f'{P}/d/{i}_p.jpg');k['durum']='hazir';k.pop('hata',None)
+    with kilit:   # render surerken yapilan isaret/aciklama kaybolmasin
+        y=kes_yukle(i) or {};k.update({x:y[x] for x in('isaret','aciklama','yt','saat','kimden','sozler') if x in y});k['surum']=y.get('surum',0);kaydet(k)
 dok=queue.Queue()
 def doker():
     while True:
@@ -229,8 +231,10 @@ def nabiz():
             for i in G: kirli.discard(i)
             if r['a']!=ac:   # site yeniden baslamis: eksikleri geri yukle
                 ac=r['a'];kural.set()
+                for k in kesitler(): kirli.add(k['id'])
+                uyan.set()
                 def geri(var=set(r['dosyalar'])):
-                    for k in sorted(kesitler(),key=lambda k:-k['an'])[:25]:
+                    for k in sorted((k for k in kesitler() if k.get('isaret')!='atildi'),key=lambda k:(bool(k.get('isaret')),-k['an']))[:25]:
                         for d in(f"{k['id']}_p.jpg",f"{k['id']}_o.mp4",k.get('dosya')):
                             if d and d not in var and os.path.exists(f'{P}/d/{d}'):
                                 try: yukle(f'{P}/d/{d}')

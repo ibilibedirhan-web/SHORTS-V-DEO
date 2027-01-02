@@ -164,6 +164,10 @@ def isci():
             for k in kesitler():
                 if k['durum'] in('hazirlaniyor','render') and (k['id']==j.get('kesit') or t=='kes'): k['durum']='hata';k['hata']=h;kaydet(k)
         if j.get('id'): isler.append(dict(id=j['id'],durum='hata' if h else 'bitti',**({'not':h} if h else {})));uyan.set()
+def mesaj(kim,m,kesit=''):
+    with kilit:
+        L=ayar('mesajlar',[]);L.append(dict(t=int(time.time()),kim=kim,m=m,kesit=metin(kesit,20)));yazj('mesajlar',L[-40:])
+    uyan.set()
 sonis={}
 def sira(j,o=1):
     global say;say+=1;Q.put((o,say,j))
@@ -190,7 +194,8 @@ def dinle():
                         if r.get('id'): L2=[{**x,'acik':bool(r.get('acik'))} if x['id']==r['id'] else x for x in L2]
                         elif metin(r.get('metin'),300): L2.append(dict(id=j['id'],metin=metin(r['metin'],300),grup='Eklediklerin',acik=True))
                         yazj('kurallar',L2);print('KURAL',json.dumps(r,ensure_ascii=False)[:350],flush=True);kural.set()
-                    elif t=='istek': print('ISTEK',metin(j.get('kesit'),20),metin(j.get('metin'),600),flush=True)
+                    elif t=='istek':
+                        mesaj('sen',metin(j.get('metin'),600),j.get('kesit'));print('ISTEK',metin(j.get('kesit'),20),metin(j.get('metin'),600),flush=True)
                     isler.append(dict(id=j['id'],durum='bitti'));uyan.set()
                 except Exception as e: print('HATA',t,repr(e)[:200],flush=True)
 kural=threading.Event();kural.set()
@@ -212,7 +217,7 @@ def nabiz():
                     t,c,_=json.loads(l)
                     if t>n-900 and W.search(c): B[int((t-5)//10)*10]+=1
             except Exception: pass
-            v=dict(motor=dict(kanal=K,canli=canli,ad=y.get('ad','') if canli else '',bas=y.get('bas'),izleyen=y.get('izleyen'),hls={h:hls[h] for h in('360','480','720') if h in hls} if canli else {},gulme=[[t,B.get(t,0)] for t in range(int((n-900)//10)*10,int((n-12)//10)*10,10)],is_=Q.qsize(),duzen=duzen()))
+            v=dict(motor=dict(kanal=K,canli=canli,ad=y.get('ad','') if canli else '',bas=y.get('bas'),izleyen=y.get('izleyen'),hls={h:hls[h] for h in('360','480','720') if h in hls} if canli else {},gulme=[[t,B.get(t,0)] for t in range(int((n-900)//10)*10,int((n-12)//10)*10,10)],is_=Q.qsize(),duzen=duzen(),mesajlar=ayar('mesajlar',[])))
             if kural.is_set() or ac is None: v['kurallar']=ayar('kurallar',[])
             g=isler[:];
             if g: v['isler']=g
@@ -247,7 +252,8 @@ def yerel():
             try: j=json.load(open(f))
             except Exception: continue
             os.remove(f)
-            if j['tur']=='yaz':
+            if j['tur']=='mesaj': mesaj('claude',j['m'])
+            elif j['tur']=='yaz':
                 with kilit: k=kes_yukle(j['kesit']);k.update(j['alan']);kaydet(k)
             else: sira(j,0)
         time.sleep(1)

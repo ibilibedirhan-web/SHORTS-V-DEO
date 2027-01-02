@@ -198,3 +198,5 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 - Kullanıcı: "bu çok atıldı, baya oldu" (24.12 saç kazıtma klibi reddedildi). Büyük yayıncının bilinen anı birkaç gün sonra eskimiş sayılır: son 24-48 saat dışına çıkma, önce başkaları atmış mı bak.
 - Kullanıcı Caca ban itirazı klibini sevmedi: ekranda yazı okunan / az bilinen yayıncılı klip yapma. Önce ünlü Türk yayıncıların kliplerini topluca izlenmeye göre sırala, oradan seç.
 - Klip en fazla 3 günlük olacak. `kliplink/araclar/unlu.py week` ünlü yayıncıların kliplerini izlenmeye göre sıralar.
+
+- Videolar sohbete atılmaz; kesit, açıklama ve saat sadece panelde (/kesit) durur.

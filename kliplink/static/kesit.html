@@ -32,9 +32,10 @@
    <button id="render" class="ana buyuk">Videoyu hazırla</button>
    <h3><label for="istek">Claude'a yaz</label></h3><textarea id="istek" rows="2" placeholder="Şunu kes, başlığı değiştir…"></textarea><button id="yolla">Gönder</button>
   </div></div></section>
+<section id="s-mesaj"><h2>Claude</h2><p class="not">Ne istersen yaz: şunu kes, şunu at, başlığı değiştir.</p><div id="mesajlar"></div><textarea id="mmetin" rows="2" aria-label="Claude'a mesaj" placeholder="Mesajın"></textarea><button id="myolla" class="ana">Gönder</button></section>
 <section id="s-kural"><h2>Kurallar</h2><p class="not">Bugüne kadar söylediklerin. Kapattığın uygulanmaz.</p><div id="kurallar"></div><h3><label for="yeni">Yeni kural</label></h3><textarea id="yeni" rows="2" placeholder="Bunu yapma, şöyle olsun…"></textarea><button id="ekle" class="ana">Kuralı ekle</button></section>
 </main>
-<nav id="sekmeler"><button data-s="canli">Canlı</button><button data-s="kesit">Kesitler<em id="say"></em></button><button data-s="kurgu">Kurgu</button><button data-s="kural">Kurallar</button></nav>
+<nav id="sekmeler"><button data-s="canli">Canlı</button><button data-s="kesit">Kesitler<em id="say"></em></button><button data-s="kurgu">Kurgu</button><button data-s="kural">Kurallar</button><button data-s="mesaj">Claude<em id="yenim"></em></button></nav>
 <dialog id="pen"><video id="pv" controls playsinline></video><button id="kapat">Kapat</button></dialog><div id="mesaj" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script><script src="/static/kesit.js"></script>
 </body></html>

@@ -8,7 +8,7 @@ const sn=t=>{t=Math.max(0,t);return Math.floor(t/60)+':'+(t%60).toFixed(1).padSt
 const saat=e=>new Date(e*1000).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 async function api(y,v){const r=await fetch('/api/p/'+y,{method:v?'POST':'GET',headers:{'X-Anahtar':ANAHTAR,...(v&&{'Content-Type':'application/json'})},body:v&&JSON.stringify(v)});if(!r.ok)throw Object.assign(new Error(r.status),{kod:r.status});return r.json()}
 async function is(v,m){try{await api('is',v);if(m)soyle(m);return true}catch(e){soyle(e.kod===429?'Sırada çok iş var, biraz bekle.':'Gönderilemedi, bağlantını kontrol et.');return false}}
-function sekme(s){document.body.dataset.sekme=s;if(s!=='kurgu')$('v').pause();scrollTo(0,0)}
+function sekme(s){document.body.dataset.sekme=s;if(s!=='kurgu')$('v').pause();if(s==='mesaj')setTimeout(mesajCiz,0);scrollTo(0,0)}
 $('sekmeler').onclick=e=>{const b=e.target.closest('button');if(b)sekme(b.dataset.s)};
 
 /* canlı */
@@ -99,10 +99,16 @@ $('yolla').onclick=async()=>{const m=$('istek').value.trim();if(m&&await is({tur
 function kuralCiz(){const g={};for(const r of D.kurallar)(g[r.grup]??=[]).push(r);$('kurallar').replaceChildren(...Object.entries(g).flatMap(([a,L])=>[el('h3','',a),...L.map(r=>{const l=el('label','kural'+(r.acik?'':' kp')),c=el('input');c.type='checkbox';c.checked=r.acik;c.onchange=()=>is({tur:'kural',kural:{id:r.id,acik:c.checked}},c.checked?'Kural açıldı':'Kural kapandı');l.append(c,el('span','',r.metin));return l})]))}
 $('ekle').onclick=async()=>{const m=$('yeni').value.trim();if(m&&await is({tur:'kural',kural:{metin:m}},'Kural eklendi'))$('yeni').value=''};
 
+/* mesajlar */
+let okunan=0;try{okunan=+localStorage.kesitOkunan||0}catch{}
+function mesajCiz(){const L=D.motor.mesajlar||[],son=Math.max(0,...L.filter(m=>m.kim!=='sen').map(m=>m.t));if(document.body.dataset.sekme==='mesaj'&&son){okunan=son;try{localStorage.kesitOkunan=son}catch{}}$('yenim').textContent=L.filter(m=>m.kim!=='sen'&&m.t>okunan).length||'';
+  const j=JSON.stringify(L);if(j===onceki.m)return;onceki.m=j;$('mesajlar').replaceChildren(...L.map(m=>{const p=el('p',m.kim==='sen'?'sen':'',m.m);p.append(el('small','',saat(m.t).slice(0,5)));return p}))}
+$('myolla').onclick=async()=>{const m=$('mmetin').value.trim();if(m&&await is({tur:'istek',metin:m},'Gitti'))$('mmetin').value=''};
+
 /* akış */
 let onceki={};function yenile(){const m=D.motor,h=$('hal'),calisiyor=m.yas!=null&&m.yas<45;h.className=calisiyor&&m.canli?'ac':'';h.lastElementChild.textContent=!calisiyor?'Kesme motoru kapalı':m.canli?`Eray yayında${m.izleyen?' · '+m.izleyen.toLocaleString('tr-TR'):''}`:'Eray kapalı, nöbetteyim';
   $('tvbos').hidden=!!(m.canli&&m.hls&&Object.keys(m.hls).length);$('tvbos').textContent=calisiyor?'Eray yayın açınca burada başlayacak':'Kesme motoru kapalı. Claude\'a yaz, açsın.';if(!$('tvbos').hidden){if(akis){hls?.destroy();hls=null;akis='';tv.removeAttribute('src')}}else if(!akis)oynatCanli();
-  gulmeCiz();const j=JSON.stringify(D.kesitler);if(j!==onceki.k){onceki.k=j;liste();if(K){const y=D.kesitler.find(k=>k.id===K.id);if(y){const ilk=!K.sozler&&y.sozler;K=y;if(ilk)doldur()}}}const r=JSON.stringify(D.kurallar);if(r!==onceki.r){onceki.r=r;kuralCiz()}
+  gulmeCiz();mesajCiz();const j=JSON.stringify(D.kesitler);if(j!==onceki.k){onceki.k=j;liste();if(K){const y=D.kesitler.find(k=>k.id===K.id);if(y){const ilk=!K.sozler&&y.sozler;K=y;if(ilk)doldur()}}}const r=JSON.stringify(D.kurallar);if(r!==onceki.r){onceki.r=r;kuralCiz()}
   for(const i of D.isler)if(i.durum==='hata'&&!onceki[i.id]){onceki[i.id]=1;if(onceki.acik)soyle('Olmadı: '+(i.not||'bilinmeyen hata'),5000)}onceki.acik=1}
 (async()=>{if(!ANAHTAR){$('hal').lastElementChild.textContent='Anahtar yok';$('tvbos').textContent="Paneli Claude'un gönderdiği bağlantıdan aç.";return}for(;;){try{const y=await api('durum'+(D.a?`?s=${D.s}&a=${D.a}`:''));D=y;yenile()}catch(e){if(e.kod===403){$('hal').lastElementChild.textContent='Bağlantı geçersiz';$('tvbos').textContent="Bu bağlantı geçersiz. Claude'dan yenisini iste.";return}$('hal').className='';$('hal').lastElementChild.textContent='Bağlantı koptu, deniyorum';await new Promise(r=>setTimeout(r,3000))}if(document.hidden)await new Promise(r=>setTimeout(r,4000))}})();
 }

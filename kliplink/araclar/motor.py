@@ -261,7 +261,10 @@ def yerel():
             os.remove(f)
             if j['tur']=='mesaj': mesaj('claude',j['m'])
             elif j['tur']=='yaz':
-                with kilit: k=kes_yukle(j['kesit']);k.update(j['alan']);kaydet(k)
+                with kilit:
+                    k=kes_yukle(j['kesit'])
+                    if k: k.update(j['alan']);kaydet(k)
+                    else: print('HATA bilinmeyen kesit',j['kesit'],flush=True)
             else: sira(j,0)
         time.sleep(1)
 if __name__=='__main__':

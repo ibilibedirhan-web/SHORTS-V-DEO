@@ -177,7 +177,9 @@ def sira(j,o=1):
     if j['tur']=='render':
         sonis[j.get('kesit')]=say
         k=kes_yukle(str(j['kesit'])) if re.fullmatch(r'\w{1,20}',str(j.get('kesit'))) else None
-        if k and k['durum']!='hazirlaniyor': k['durum']='render';kaydet(k)
+        if k and k['durum']!='hazirlaniyor':
+            if j.get('kurgu') and k.get('sure'): k['kurgu']=temiz(j['kurgu'],k['sure'])   # yeni baslik kartta hemen gorunsun
+            k['durum']='render';kaydet(k)
 def dinle():
     while True:
         try: L=http('GET','/api/p/isler')

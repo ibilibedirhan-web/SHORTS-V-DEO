@@ -41,7 +41,7 @@ function liste(){const f=$('suz').value,L=D.kesitler.filter(k=>f==='bocek'?k.boc
     if(k.dosya){B('İzle',()=>izle(k),'ana')}if(k.kurgu&&k.sure)B('Düzenle',()=>ac(k.id));if(k.dosya)B('İndir',()=>{location.href=url(k.dosya,'&indir='+encodeURIComponent((ad(k).normalize('NFKD').replace(/ı/g,'i').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-').toLowerCase().slice(0,50)||'kesit')+'.mp4'))});
     if(k.aciklama)B('Açıklamayı kopyala',()=>kopya(k.aciklama,'Açıklama'));if(k.yt)B('YouTube başlığı',()=>kopya(k.yt,'YouTube başlığı'));
     if(!k.isaret){if(k.dosya)B('Paylaştım',()=>is({tur:'isaret',kesit:k.id,isaret:'paylasildi'},'İşaretlendi'));B('Yedeğe al',()=>is({tur:'isaret',kesit:k.id,isaret:'yedek'},'Yedeğe alındı'));B('At',()=>is({tur:'isaret',kesit:k.id,isaret:'atildi'},'Atıldı'))}else B('Geri getir',()=>is({tur:'isaret',kesit:k.id,isaret:''},'Geri geldi'));
-    i.append(g);c.append(r,i);return c}))}
+    c.append(r,i,g);return c}))}
 $('suz').onchange=liste;
 function izle(k){$('pv').src=url(k.dosya);$('pen').showModal();$('pv').play().catch(()=>{})}
 $('kapat').onclick=()=>$('pen').close();$('pen').onclose=()=>{$('pv').pause();$('pv').removeAttribute('src');$('pv').load()};

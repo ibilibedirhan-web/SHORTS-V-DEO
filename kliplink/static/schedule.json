@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T08:40:00Z",
+  "updated": "2027-01-02T09:40:00Z",
   "slots": [
     "13:00",
     "18:30",
@@ -902,6 +902,16 @@
       "streamer": "eray",
       "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
       "platform": "YouTube Shorts + TikTok + Instagram"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "19:30",
+      "title": "Eray parayı bastı, ekip saçı kazıttı",
+      "kick_clip": "Eray VOD 24.12 0:51:39, 1:59:54-2:11:09 (parçalı)",
+      "note": "30 sn; kullanıcı paylaşacak",
+      "streamer": "eray",
+      "status": "hazır (kullanıcı paylaşacak)",
+      "platform": "TikTok + YouTube Shorts + Instagram"
     },
     {
       "date": "2027-01-02",

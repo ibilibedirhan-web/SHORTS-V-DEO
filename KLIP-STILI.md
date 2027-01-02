@@ -190,3 +190,8 @@ spec alanları: name, src, start, end, cam [x,y,w,h] **veya "auto"**, lang, titl
 - Böcek videoları genelde derlemelerde çıkar: The Pally, Madara Olduk, Eray'ın TikTok gezmeleri.
 - Aynı skeç farklı yayında tekrar izlenebiliyor; daha önce verilenle karşılaştır ("Baba para lazım" 14.12'de verildi).
 - Üçlü düzen (yayıncı / izlenen ekran / videodaki yayıncı, sonda böcek dikey) `hb6.py`.
+
+## Ne tutuyor? (TikTok herkese açık sayfa, 2027-01-02)
+- En çok izlenenler Eray + konuk / gerçek diyalog: Deniz Aksoy GTA 6 (425 bin, 356 bin), Berkcan Güven (71 bin), Deniz'e sesli mesaj (70 bin), Kendine Müzisyen gündemi (66 bin, 54 bin), robot boksu (48 bin).
+- "Yayıncı video izliyor" klipleri (hamam böceği dahil) çoğunlukla 200-2.000; en iyisi 13,5 bin. Günün ana klibi bu tür olmasın.
+- Öncelik: konuk, para/iddia, gerçek olay, önce-sonra. `konuk.py` sohbetten olay ve gülme anı bulur, `sac.py` çok kameralı Discord yayınını parçalı kurgular.

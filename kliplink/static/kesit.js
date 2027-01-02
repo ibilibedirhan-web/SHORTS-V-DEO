@@ -23,14 +23,16 @@ $('canliya').onclick=()=>{const s=tv.seekable;if(hls?.liveSyncPosition)tv.curren
 $('kalite').onchange=oynatCanli;
 const kes=(a,b)=>is({tur:'kes',bas:a,son:b},`${Math.round(b-a)} saniye kesiliyor. Kesitler'e düşecek.`);
 document.querySelectorAll('[data-son]').forEach(b=>b.onclick=()=>{const t=simdi();kes(t-b.dataset.son,t+1.5)});
+$('bocekkes').onclick=()=>{const t=simdi();is({tur:'kes',bas:t-45,son:t+3,bocek:true},'Böcek kesiti alınıyor. Başlık koyulmayacak.')};
 $('isaretle').onclick=()=>{const t=simdi(),b=$('isaretle');if(bas0==null){bas0=t;b.textContent='Bitir ve kes';b.classList.add('acik');soyle('Baş işaretlendi: '+saat(t))}else{const a=bas0;bas0=null;b.textContent='Başı işaretle';b.classList.remove('acik');if(t-a<2)soyle('Çok kısa oldu.');else kes(Math.max(a,t-170),t)}};
+function radarCiz(){const R=D.motor.radar||[],c=R.filter(r=>r.canli);$('radarn').textContent=R.length?`${c.length} yayıncının ekranı taranıyor. Böcek görünürse kesit kendisi düşer.`:'Radar kapalı.';$('radar').replaceChildren(...[...R].sort((a,b)=>b.canli-a.canli).map(r=>el('li',r.goruldu?'g':r.canli?'a':'',r.ad+(r.goruldu?' böcek izliyor':''))))}
 function gulmeCiz(){const G=D.motor.gulme||[],m=Math.max(8,...G.map(g=>g[1])),o=G.length?G.reduce((a,g)=>a+g[1],0)/G.length:0;$('gulme').replaceChildren(...G.map(([t,n])=>{const b=el('button',n>Math.max(5,o*2.4)?'z':''),s=el('span');s.style.height=n/m*100+'%';b.append(s);b.ariaLabel=`${saat(t)}, ${n} gülme`;b.onclick=()=>kes(t-18,t+8);return b}))}
 
 /* kesit listesi */
-const DURUM={hazirlaniyor:'Kesiliyor',render:'Video hazırlanıyor',hazir:'Hazır',hata:'Olmadı'};
-const ad=k=>k.kurgu?.baslik?.replace(/[\[\]]/g,'')||(k.sozler?.length?'“'+k.sozler.slice(0,9).map(s=>s[2]).join(' ')+'…”':'Başlıksız kesit');
+const DURUM={hazirlaniyor:'Kesiliyor',render:'Video hazırlanıyor',hazir:'Hazır',hata:'Olmadı',taslak:'Taslak'};
+const ad=k=>k.bocek?'Hamam böceği · '+(k.kanal||'eray'):k.kurgu?.baslik?.replace(/[\[\]]/g,'')||(k.sozler?.length?'“'+k.sozler.slice(0,9).map(s=>s[2]).join(' ')+'…”':'Başlıksız kesit');
 async function kopya(m,n){try{await navigator.clipboard.writeText(m);soyle(n+' kopyalandı')}catch{soyle('Kopyalanamadı')}}
-function liste(){const f=$('suz').value,L=D.kesitler.filter(k=>(k.isaret||'')===f);$('say').textContent=D.kesitler.filter(k=>!k.isaret&&k.durum==='hazir').length||'';
+function liste(){const f=$('suz').value,L=D.kesitler.filter(k=>f==='bocek'?k.bocek&&k.isaret!=='atildi':(k.isaret||'')===f);$('say').textContent=D.kesitler.filter(k=>!k.isaret&&k.durum==='hazir').length||'';
   if(!L.length){$('liste').replaceChildren(el('p','not',f?'Burada bir şey yok.':'Henüz kesit yok. Canlı sekmesinden kes, ya da sohbet gülünce kendisi düşer.'));return}
   $('liste').replaceChildren(...L.map(k=>{const c=el('article','kart'+(k.durum==='hazir'?'':' is')),r=el('button','res'),i=el('div','ic'),g=el('div','dg'),B=(t,f,a)=>{const b=el('button',a,t);b.onclick=f;g.append(b)};
     if(k.kurgu)r.style.backgroundImage=`url("${url(k.id+'_p.jpg','&v='+(k.r||0))}")`;r.append(el('span','',k.dosya?'▶ '+Math.round(k.cikis)+' sn':'…'));r.ariaLabel='Videoyu izle';r.onclick=()=>k.dosya&&izle(k);
@@ -38,7 +40,7 @@ function liste(){const f=$('suz').value,L=D.kesitler.filter(k=>(k.isaret||'')===
     if(k.claude)i.append(el('small','',k.claude));
     if(k.dosya){B('İzle',()=>izle(k),'ana')}if(k.kurgu&&k.sure)B('Düzenle',()=>ac(k.id));if(k.dosya)B('İndir',()=>{location.href=url(k.dosya,'&indir='+encodeURIComponent((ad(k).normalize('NFKD').replace(/ı/g,'i').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-').toLowerCase().slice(0,50)||'kesit')+'.mp4'))});
     if(k.aciklama)B('Açıklamayı kopyala',()=>kopya(k.aciklama,'Açıklama'));if(k.yt)B('YouTube başlığı',()=>kopya(k.yt,'YouTube başlığı'));
-    if(!k.isaret){if(k.dosya)B('Paylaştım',()=>is({tur:'isaret',kesit:k.id,isaret:'paylasildi'},'İşaretlendi'));B('At',()=>is({tur:'isaret',kesit:k.id,isaret:'atildi'},'Atıldı'))}else B('Geri getir',()=>is({tur:'isaret',kesit:k.id,isaret:''},'Geri geldi'));
+    if(!k.isaret){if(k.dosya)B('Paylaştım',()=>is({tur:'isaret',kesit:k.id,isaret:'paylasildi'},'İşaretlendi'));B('Yedeğe al',()=>is({tur:'isaret',kesit:k.id,isaret:'yedek'},'Yedeğe alındı'));B('At',()=>is({tur:'isaret',kesit:k.id,isaret:'atildi'},'Atıldı'))}else B('Geri getir',()=>is({tur:'isaret',kesit:k.id,isaret:''},'Geri geldi'));
     i.append(g);c.append(r,i);return c}))}
 $('suz').onchange=liste;
 function izle(k){$('pv').src=url(k.dosya);$('pen').showModal();$('pv').play().catch(()=>{})}
@@ -108,7 +110,7 @@ $('myolla').onclick=async()=>{const m=$('mmetin').value.trim();if(m&&await is({t
 /* akış */
 let onceki={};function yenile(){const m=D.motor,h=$('hal'),calisiyor=m.yas!=null&&m.yas<45;h.className=calisiyor&&m.canli?'ac':'';h.lastElementChild.textContent=!calisiyor?'Kesme motoru kapalı':m.canli?`Eray yayında${m.izleyen?' · '+m.izleyen.toLocaleString('tr-TR'):''}`:'Eray kapalı, nöbetteyim';
   $('tvbos').hidden=!!(m.canli&&m.hls&&Object.keys(m.hls).length);$('tvbos').textContent=calisiyor?'Eray yayın açınca burada başlayacak':'Kesme motoru kapalı. Claude\'a yaz, açsın.';if(!$('tvbos').hidden){if(akis){hls?.destroy();hls=null;akis='';tv.removeAttribute('src')}}else if(!akis)oynatCanli();
-  gulmeCiz();mesajCiz();const j=JSON.stringify(D.kesitler);if(j!==onceki.k){onceki.k=j;liste();if(K){const y=D.kesitler.find(k=>k.id===K.id);if(y){const ilk=!K.sozler&&y.sozler;K=y;if(ilk)doldur()}}}const r=JSON.stringify(D.kurallar);if(r!==onceki.r){onceki.r=r;kuralCiz()}
+  gulmeCiz();radarCiz();mesajCiz();const j=JSON.stringify(D.kesitler);if(j!==onceki.k){onceki.k=j;liste();if(K){const y=D.kesitler.find(k=>k.id===K.id);if(y){const ilk=!K.sozler&&y.sozler;K=y;if(ilk)doldur()}}}const r=JSON.stringify(D.kurallar);if(r!==onceki.r){onceki.r=r;kuralCiz()}
   for(const i of D.isler)if(i.durum==='hata'&&!onceki[i.id]){onceki[i.id]=1;if(onceki.acik)soyle('Olmadı: '+(i.not||'bilinmeyen hata'),5000)}onceki.acik=1}
 (async()=>{if(!ANAHTAR){$('hal').lastElementChild.textContent='Anahtar yok';$('tvbos').textContent="Paneli Claude'un gönderdiği bağlantıdan aç.";return}for(;;){try{const y=await api('durum'+(D.a?`?s=${D.s}&a=${D.a}`:''));D=y;yenile()}catch(e){if(e.kod===403){$('hal').lastElementChild.textContent='Bağlantı geçersiz';$('tvbos').textContent="Bu bağlantı geçersiz. Claude'dan yenisini iste.";return}$('hal').className='';$('hal').lastElementChild.textContent='Bağlantı koptu, deniyorum';await new Promise(r=>setTimeout(r,3000))}if(document.hidden)await new Promise(r=>setTimeout(r,4000))}})();
 }

@@ -8,10 +8,11 @@
 <section id="s-canli">
   <div class="tv"><video id="tv" playsinline muted autoplay></video><div id="tvbos">Yayın bekleniyor</div>
     <div class="tvalt"><button id="sesac">Sesi aç</button><button id="geri10">10 sn geri</button><button id="canliya">Canlıya dön</button><select id="kalite" aria-label="Görüntü kalitesi"><option value="480">480p</option><option value="720">720p</option><option value="360">360p</option></select></div></div>
-  <div class="kes"><button class="ana" data-son="30">Son 30 saniyeyi kes</button><button data-son="15">Son 15</button><button data-son="60">Son 60</button><button id="isaretle">Başı işaretle</button></div>
+  <div class="kes"><button class="ana" data-son="30">Son 30 saniyeyi kes</button><button data-son="15">Son 15</button><button data-son="60">Son 60</button><button id="isaretle">Başı işaretle</button><button id="bocekkes">Hamam böceği: son 45 sn, başlıksız</button></div>
+  <h2>Hamam böceği radarı</h2><p class="not" id="radarn"></p><ul id="radar"></ul>
   <h2>Sohbet nerede güldü?</h2><p class="not">Son 15 dakika. Yüksek çubuğa dokun, o an kesilsin.</p><div id="gulme" role="group" aria-label="Sohbet gülme grafiği"></div>
 </section>
-<section id="s-kesit"><div class="satir"><h2>Kesitler</h2><select id="suz" aria-label="Hangileri görünsün"><option value="">Bekleyenler</option><option value="paylasildi">Paylaştıklarım</option><option value="atildi">Attıklarım</option></select></div><div id="liste"></div></section>
+<section id="s-kesit"><div class="satir"><h2>Kesitler</h2><select id="suz" aria-label="Hangileri görünsün"><option value="">Bekleyenler</option><option value="bocek">Hamam böceği</option><option value="yedek">Yedekler</option><option value="paylasildi">Paylaştıklarım</option><option value="atildi">Attıklarım</option></select></div><div id="liste"></div></section>
 <section id="s-kurgu"><p id="kbos" class="not">Düzenlemek için Kesitler'den birini aç.</p>
  <div id="masa" hidden>
   <div class="onizle"><canvas id="c" width="540" height="960"></canvas><video id="v" playsinline preload="auto"></video></div>

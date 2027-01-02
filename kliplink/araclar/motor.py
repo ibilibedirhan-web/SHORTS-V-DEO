@@ -101,7 +101,7 @@ def render(k,g,cik):
     if r.returncode: raise RuntimeError(r.stderr[-300:])
     return round(D,2)
 N=lambda f:[int(x)/1000 for x in os.path.basename(f)[:-3].split('_')]
-def kaynak(i,a,b):
+def kaynak(i,a,b,K=K):
     for _ in range(45):
         L=sorted(glob.glob(f'canli/{K}/ts/*.ts'))
         if L and sum(N(L[-1]))>=b: break
@@ -123,9 +123,10 @@ def yukle(d):
     raise h
 def yap_kes(j):
     a,b=j['bas'],j['son'];i='k'+hashlib.sha1(f'{a}{b}{j.get("id","")}'.encode()).hexdigest()[:9]
-    k=dict(id=i,an=b,durum='hazirlaniyor',kimden=j.get('kimden','sen'),sebep=j.get('sebep',''),kanal=K,baslik='',aciklama='',yt='',saat='');kaydet(k)
-    src,z=kaynak(i,a-20,b+10);k['src']=src;sure=onizle(i,src,max(0,(a+b)/2-z));k['sure']=round(sure,2);k['bas']=z
-    k['kurgu']=temiz({**duzen(),'segs':[[a-z,b-z]],'baslikAcik':not j.get('bocek')},sure);k['durum']='taslak' if k['kimden']=='oto' else 'render';yukle(f'{P}/d/{i}_o.mp4');yukle(f'{P}/d/{i}_p.jpg');kaydet(k);dok.put(i)
+    k=dict(id=i,an=b,durum='hazirlaniyor',kimden=j.get('kimden','sen'),sebep=j.get('sebep',''),kanal=j.get('kanal',K),bocek=bool(j.get('bocek')),baslik='',aciklama='',yt='',saat='');kaydet(k)
+    src,z=kaynak(i,a-20,b+(10 if j.get('kanal',K)==K else 0),j.get('kanal',K));k['src']=src;sure=onizle(i,src,max(0,(a+b)/2-z));k['sure']=round(sure,2);k['bas']=z
+    k['kurgu']=temiz({**duzen(),'segs':[[a-z,b-z]],'baslikAcik':not j.get('bocek')},sure);k['durum']='taslak' if k['kimden']=='oto' else 'render';yukle(f'{P}/d/{i}_o.mp4');yukle(f'{P}/d/{i}_p.jpg');kaydet(k)
+    if k['kanal']==K: dok.put(i)
     if k['kimden']!='oto': yap_render(k);print('KESIT',i,k['kimden'],k['sebep'][:120],flush=True)
 def yap_render(k):
     i=k['id'];k['cikis']=render(k,k['kurgu'],f'{P}/d/{i}_son.mp4');n=k.get('r',0)+1;k['r']=n
@@ -181,14 +182,14 @@ def dinle():
         except OSError: time.sleep(4);continue
         for j in L:
             t=j.get('tur')
-            if t=='kes': sira(dict(tur='kes',id=j['id'],bas=j.get('bas'),son=j.get('son'),kimden='sen'),0)
+            if t=='kes': sira(dict(tur='kes',id=j['id'],bas=j.get('bas'),son=j.get('son'),kimden='sen',bocek=bool(j.get('bocek'))),0)
             elif t=='render': sira(dict(tur='render',id=j['id'],kesit=j.get('kesit'),kurgu=j.get('kurgu'),duzenKaydet=j.get('duzenKaydet')),0)
             else:
                 try:
                     if t=='isaret':
                         with kilit:
                             k=kes_yukle(str(j.get('kesit'))) if re.fullmatch(r'\w{1,20}',str(j.get('kesit'))) else None
-                            if k and j.get('isaret') in('paylasildi','atildi',''): k['isaret']=j['isaret'];kaydet(k);print('ISARET',k['id'],k['isaret'],metin(j.get('neden')),flush=True)
+                            if k and j.get('isaret') in('paylasildi','atildi','yedek',''): k['isaret']=j['isaret'];kaydet(k);print('ISARET',k['id'],k['isaret'],metin(j.get('neden')),flush=True)
                     elif t=='kural':
                         L2=ayar('kurallar',[]);r=j.get('kural') or {}
                         if r.get('id'): L2=[{**x,'acik':bool(r.get('acik'))} if x['id']==r['id'] else x for x in L2]
@@ -200,6 +201,8 @@ def dinle():
                 except Exception as e: print('HATA',t,repr(e)[:200],flush=True)
 kural=threading.Event();kural.set()
 W=re.compile(r'KEKW|KEKL|LUL|haha|hahs|ahsh|asda|sdas|sjsj|sksk|random|[bcdfghjklmnpqrstvyzşğç]{6,}',re.I)
+def radar():
+    r=ayar('radar',{});return r.get('kanallar',[]) if time.time()-r.get('t',0)<60 else []
 def nabiz():
     ac=None;hls={};hz=0
     while True:
@@ -217,7 +220,7 @@ def nabiz():
                     t,c,_=json.loads(l)
                     if t>n-900 and W.search(c): B[int((t-5)//10)*10]+=1
             except Exception: pass
-            v=dict(motor=dict(kanal=K,canli=canli,ad=y.get('ad','') if canli else '',bas=y.get('bas'),izleyen=y.get('izleyen'),hls={h:hls[h] for h in('360','480','720') if h in hls} if canli else {},gulme=[[t,B.get(t,0)] for t in range(int((n-900)//10)*10,int((n-12)//10)*10,10)],is_=Q.qsize(),duzen=duzen(),mesajlar=ayar('mesajlar',[])))
+            v=dict(motor=dict(kanal=K,canli=canli,ad=y.get('ad','') if canli else '',bas=y.get('bas'),izleyen=y.get('izleyen'),hls={h:hls[h] for h in('360','480','720') if h in hls} if canli else {},gulme=[[t,B.get(t,0)] for t in range(int((n-900)//10)*10,int((n-12)//10)*10,10)],is_=Q.qsize(),duzen=duzen(),mesajlar=ayar('mesajlar',[]),radar=radar()))
             if kural.is_set() or ac is None: v['kurallar']=ayar('kurallar',[])
             g=isler[:];
             if g: v['isler']=g
@@ -243,7 +246,7 @@ def adaylar():
         l=f.readline()
         if not l: time.sleep(1);continue
         m=re.match(r'\S+ ADAY (\d+) (\S+) (\S+)\s+(BOCEK)?\s*\| ?(.*)',l)
-        if m: t=int(m[1]);sira(dict(tur='kes',bas=t-16,son=t+5,kimden='oto',sebep=m[5][:200],bocek=bool(m[4])),2)
+        if m and m[4]: t=int(m[1]);sira(dict(tur='kes',bas=t-26,son=t+12,kimden='bocek',sebep='sohbet böcek diyor',bocek=True),2)
 def yerel():
     "claude'un kendi isleri: panel/is/*.json"
     os.makedirs(P+'/is',exist_ok=True)

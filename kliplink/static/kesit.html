@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kesit masası</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#141316">
+<link rel="stylesheet" href="/static/kesit.css"></head>
+<body data-sekme="canli">
+<header><h1>Kesit masası</h1><p id="hal"><i></i><span>Bağlanıyor</span></p></header>
+<main>
+<section id="s-canli">
+  <div class="tv"><video id="tv" playsinline muted autoplay></video><div id="tvbos">Yayın bekleniyor</div>
+    <div class="tvalt"><button id="sesac">Sesi aç</button><button id="geri10">10 sn geri</button><button id="canliya">Canlıya dön</button><select id="kalite" aria-label="Görüntü kalitesi"><option value="480">480p</option><option value="720">720p</option><option value="360">360p</option></select></div></div>
+  <div class="kes"><button class="ana" data-son="30">Son 30 saniyeyi kes</button><button data-son="15">Son 15</button><button data-son="60">Son 60</button><button id="isaretle">Başı işaretle</button></div>
+  <h2>Sohbet nerede güldü?</h2><p class="not">Son 15 dakika. Yüksek çubuğa dokun, o an kesilsin.</p><div id="gulme" role="group" aria-label="Sohbet gülme grafiği"></div>
+</section>
+<section id="s-kesit"><div class="satir"><h2>Kesitler</h2><select id="suz" aria-label="Hangileri görünsün"><option value="">Bekleyenler</option><option value="paylasildi">Paylaştıklarım</option><option value="atildi">Attıklarım</option></select></div><div id="liste"></div></section>
+<section id="s-kurgu"><p id="kbos" class="not">Düzenlemek için Kesitler'den birini aç.</p>
+ <div id="masa" hidden>
+  <div class="onizle"><canvas id="c" width="540" height="960"></canvas><video id="v" playsinline preload="auto"></video></div>
+  <div class="arac">
+   <div class="oynat"><button data-git="-1">−1 sn</button><button data-git="-.1">−0,1</button><button id="oyna" class="ana">Oynat</button><button data-git=".1">+0,1</button><button data-git="1">+1 sn</button></div>
+   <p id="saat"></p>
+   <div id="serit"><div id="ic"></div><b id="kafa"></b></div>
+   <div class="dort"><button id="bas">Başı buraya al</button><button id="son">Sonu buraya al</button><button id="bol">Buradan böl</button><button id="sil">Parçayı sil</button><button id="geri">Geri al</button><button id="sifirla">Baştan başla</button></div>
+   <h3>Konuşma</h3><p class="not">Kelimeye dokununca oraya gider. Soluk olanlar kesitin dışında.</p><div id="sozler"></div>
+   <h3><label for="baslik">Başlık</label></h3><input id="baslik" maxlength="120" autocomplete="off" placeholder="[Eray] ne yaptı, ne oldu"><p class="not">Köşeli parantez içi renkli çıkar.</p>
+   <div class="anahtarlar"><label><input type="checkbox" id="baslikAcik">Başlık</label><label><input type="checkbox" id="bar">KICK barı</label><label><input type="checkbox" id="filigran">@raynaxclips</label></div>
+   <h3>Düzen</h3><div class="uc" id="duzen"><button data-d="ust">Kamera üstte</button><button data-d="kamera">Sadece kamera</button><button data-d="tam">Tam ekran</button></div>
+   <h3>Kadraj</h3><p class="not">Kırmızı kutu kamera, beyaz kutu ekran. Sürükle, köşesinden büyüt.</p><div id="kadraj"><canvas id="ck" width="960" height="540"></canvas><div class="kutu k" data-k="cam"><u></u></div><div class="kutu e" data-k="ekran"><u></u></div></div>
+   <label class="tek"><input type="checkbox" id="duzenKaydet">Bu kadrajı sonraki kesitlerde de kullan</label>
+   <h3>Yüze zoom</h3><p class="not">1,5 saniye sert zoom, sonra sert dönüş. Önce kadrajda yüze dokun, sonra ekle.</p><div class="satir"><button id="zekle">Bu ana zoom ekle</button></div><div id="zoomlar"></div>
+   <h3><label for="ses">Ses <output id="seso"></output></label></h3><input type="range" id="ses" min="0" max="2" step=".05">
+   <h3>Kontrol</h3><ul id="kontrol"></ul>
+   <button id="render" class="ana buyuk">Videoyu hazırla</button>
+   <h3><label for="istek">Claude'a yaz</label></h3><textarea id="istek" rows="2" placeholder="Şunu kes, başlığı değiştir…"></textarea><button id="yolla">Gönder</button>
+  </div></div></section>
+<section id="s-kural"><h2>Kurallar</h2><p class="not">Bugüne kadar söylediklerin. Kapattığın uygulanmaz.</p><div id="kurallar"></div><h3><label for="yeni">Yeni kural</label></h3><textarea id="yeni" rows="2" placeholder="Bunu yapma, şöyle olsun…"></textarea><button id="ekle" class="ana">Kuralı ekle</button></section>
+</main>
+<nav id="sekmeler"><button data-s="canli">Canlı</button><button data-s="kesit">Kesitler<em id="say"></em></button><button data-s="kurgu">Kurgu</button><button data-s="kural">Kurallar</button></nav>
+<dialog id="pen"><video id="pv" controls playsinline></video><button id="kapat">Kapat</button></dialog><div id="mesaj" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script><script src="/static/kesit.js"></script>
+</body></html>

@@ -29,6 +29,7 @@ sys.path.insert(0, str(HERE.parent / ".claude" / "skills" / "stream-clips" / "sc
 from sc import titlecard  # noqa: E402
 sys.path.insert(0, str(HERE))
 import analyst  # noqa: E402
+import panel  # noqa: E402
 
 # Çıkış genişliği: bilgisayarda 1080 (1080x1920). Zayıf ücretsiz sunucularda OUT_W=720 ile 720x1280.
 W = int(os.environ.get("OUT_W", 1080)) // 2 * 2
@@ -42,6 +43,7 @@ RAGE = re.compile(r"(sinir|rage|kriz|çıldır|cildir|delir|bağır|bagir|kavga|
                   r"yuh|ban|kopt|patla|şok|sok|olamaz|lan\b|!{2,})", re.I)
 
 app = Flask(__name__, static_folder=str(HERE / "static"), static_url_path="/static")
+app.register_blueprint(panel.bp)
 jobs = {}
 
 

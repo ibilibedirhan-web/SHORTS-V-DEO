@@ -906,10 +906,10 @@
     {
       "date": "2027-01-02",
       "time": "19:30",
-      "title": "Sercan para sözü verdi, kız sevinince kapattı",
-      "kick_clip": "Sercan VOD 01.01 3:52:31-3:53:11 (parçalı)",
-      "note": "27 sn; yabancının yüzü bulanık; kullanıcı paylaşacak",
-      "streamer": "sercanzurna",
+      "title": "Caca ban itirazını okurken koptu",
+      "kick_clip": "Caca VOD 01.01 0:56:13-0:56:54 (parçalı)",
+      "note": "23 sn; kullanıcı paylaşacak",
+      "streamer": "caca",
       "status": "hazır (kullanıcı paylaşacak)",
       "platform": "TikTok + YouTube Shorts + Instagram"
     },
@@ -922,6 +922,16 @@
       "streamer": "ebonivon",
       "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
       "platform": "YouTube Shorts + TikTok + Instagram"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "23:00",
+      "title": "Sercan para sözü verdi, kız sevinince kapattı",
+      "kick_clip": "Sercan VOD 01.01 3:52:31-3:53:11 (parçalı)",
+      "note": "27 sn; yabancının yüzü bulanık; kullanıcı paylaşacak",
+      "streamer": "sercanzurna",
+      "status": "kullanıcı kendisi kesecek",
+      "platform": "TikTok + YouTube Shorts + Instagram"
     },
     {
       "date": "2027-01-03",

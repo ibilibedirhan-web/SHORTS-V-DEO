@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T15:52:00Z",
+  "updated": "2027-01-02T08:40:00Z",
   "slots": [
     "13:00",
     "18:30",
@@ -910,6 +910,16 @@
       "kick_clip": "VOD 20.12 2:26:49-2:27:30",
       "note": "Kullanıcı paylaşacak",
       "streamer": "ebonivon",
+      "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
+      "platform": "YouTube Shorts + TikTok + Instagram"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "13:00",
+      "title": "Eray kartı okutamadı, Sercan koptu",
+      "kick_clip": "Sercan VOD 01.01 1:23:05 ve 1:23:33",
+      "note": "22 sn; kullanıcı paylaşacak",
+      "streamer": "sercanzurna",
       "status": "hazır (kullanıcı paylaşacak, öncelik YouTube Shorts)",
       "platform": "YouTube Shorts + TikTok + Instagram"
     }

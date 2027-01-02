@@ -11,7 +11,7 @@ while True:
         else: ol=b
         for l in L.splitlines():
             if re.search(re_,l): print('PANEL' if ad=='motor.out' else 'YAYIN',l[:600],flush=True)
-    if time.time()-t0>200:
+    if time.time()-t0>300:
         t0=time.time();G=collections.Counter()
         for l in open('canli/eray/sohbet.jsonl'):
             t,c,_=json.loads(l)
@@ -21,7 +21,7 @@ while True:
             t,_,c=l.partition(' ');t=int(t)
             if t>son:
                 e=max(e,t)
-                if max(G[t//10],G[t//10+1],G[t//10+2])<14: continue
+                if max(G[t//10],G[t//10+1],G[t//10+2])<34: continue
                 o+=f"[{t%100000}{'*'*min(6,max(G[t//10],G[t//10+1])//12)}] {c.strip()} "
         son=e;o=re.sub(r'(\b\S+\b)( \1){3,}',r'\1',o)
         for i in range(0,len(o),900): print(('DOKUM ' if not i else '')+o[i:i+900],flush=True)

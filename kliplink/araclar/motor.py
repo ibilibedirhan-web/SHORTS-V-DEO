@@ -65,12 +65,12 @@ def render(k,g,cik):
     for s in S:
         Z+=[(o+z[0]-s[0],z[1],z[2]) for z in g['zoom'] if s[0]<=z[0]<s[1]-.2];o+=s[1]-s[0]
     dz=g['duzen'];ana={'ust':cam,'kamera':cam,'tam':ek}[dz]
-    bg='scale=270:480:force_original_aspect_ratio=increase,crop=270:480,gblur=sigma=13,eq=brightness=-0.13,scale=1080:1920:flags=bilinear'
+    bg='fps=20,scale=270:480:force_original_aspect_ratio=increase,crop=270:480,gblur=sigma=13,eq=brightness=-0.13,scale=1080:1920:flags=fast_bilinear'
     if dz=='ust': by=600;ah=600;ay=0
     else:
         ah=min(1240 if dz=='kamera' else 1080,round(1080*ana[1]/ana[0]/2)*2);ay=max(0,(1920-ah)//2);by=ay+ah if dz=='kamera' else ay-70
     nz=len(Z);fc+=f'[v]split={3+nz}[p][q]'+('[r]' if 1 else '')+''.join(f'[z{j}]' for j in range(nz))+';'
-    fc+=f'[p]{cr(ek if dz!="kamera" else cam)},{bg}[B];'
+    fc+=f'[p]{cr(ek if dz=="tam" else cam)},{bg}[B];'
     kat=lambda b:f'{cr(b)},scale=1080:{ah}:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:{ah}'
     if dz=='ust':
         fc+=f'[q]split[q1][q2];[q1]{cr(cam)},scale=270:150:force_original_aspect_ratio=increase,crop=270:150,gblur=sigma=10,scale=1080:600[K];[q2]{cr(cam)},scale=1080:600:force_original_aspect_ratio=decrease:flags=lanczos[L];[K][L]overlay=(W-w)/2:(H-h)/2[T];[B][T]overlay=0:0[x];'
@@ -94,9 +94,9 @@ def render(k,g,cik):
         for j in range(1,nz): fc=fc.replace(f'[y][w{j}]',f'[y{j-1}][w{j}]')
     y=f'y{nz-1}' if nz else 'y';say=m
     for acik,dosya,yer in((g['bar'],'_bar.png',f'0:{by}'),(g['filigran'],'_wm.png',f"x='(W-w)/2+26*sin(t*1.3)':y='{(by+73) if g['bar'] else 1800}+4*sin(t*2.1)'"),(bas,'_t.png',f'(W-w)/2:{ty}')):
-        if acik: a+=['-loop','1','-i',n+dosya];fc+=f'[{y}][{say}:v]overlay={yer}[o{say}];';y=f'o{say}';say+=1
+        if acik: a+=['-i',n+dosya];fc+=f'[{y}][{say}:v]overlay={yer}[o{say}];';y=f'o{say}';say+=1
     fc+=f'[{y}]null[V];[a]loudnorm=I=-14:TP=-1.5:LRA=11,volume={g["ses"]},alimiter=limit=0.89,afade=t=out:st={max(0,D-.12):.3f}:d=0.12[A]'
-    a+=['-filter_complex',fc,'-map','[V]','-map','[A]','-t',f'{D:.3f}','-r','60','-c:v','libx264','-crf','19','-maxrate','14M','-bufsize','20M','-preset','superfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',cik]
+    a+=['-filter_complex_threads','4','-filter_complex',fc,'-map','[V]','-map','[A]','-t',f'{D:.3f}','-r','60','-c:v','libx264','-crf','19','-maxrate','14M','-bufsize','20M','-preset','superfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',cik]
     r=subprocess.run(a,stdin=subprocess.DEVNULL,capture_output=True,text=True)
     if r.returncode: raise RuntimeError(r.stderr[-300:])
     return round(D,2)
@@ -125,28 +125,30 @@ def yap_kes(j):
     a,b=j['bas'],j['son'];i='k'+hashlib.sha1(f'{a}{b}{j.get("id","")}'.encode()).hexdigest()[:9]
     k=dict(id=i,an=b,durum='hazirlaniyor',kimden=j.get('kimden','sen'),sebep=j.get('sebep',''),kanal=K,baslik='',aciklama='',yt='',saat='');kaydet(k)
     src,z=kaynak(i,a-20,b+10);k['src']=src;sure=onizle(i,src,max(0,(a+b)/2-z));k['sure']=round(sure,2);k['bas']=z
-    k['kurgu']=temiz({**duzen(),'segs':[[a-z,b-z]],'baslikAcik':not j.get('bocek')},sure);k['durum']='render';yukle(f'{P}/d/{i}_o.mp4');yukle(f'{P}/d/{i}_p.jpg');kaydet(k)
-    yap_render(k);dok.put(i);print('KESIT',i,k['kimden'],k['sebep'][:120],flush=True)
+    k['kurgu']=temiz({**duzen(),'segs':[[a-z,b-z]],'baslikAcik':not j.get('bocek')},sure);k['durum']='taslak' if k['kimden']=='oto' else 'render';yukle(f'{P}/d/{i}_o.mp4');yukle(f'{P}/d/{i}_p.jpg');kaydet(k);dok.put(i)
+    if k['kimden']!='oto': yap_render(k);print('KESIT',i,k['kimden'],k['sebep'][:120],flush=True)
 def yap_render(k):
     i=k['id'];k['cikis']=render(k,k['kurgu'],f'{P}/d/{i}_son.mp4');n=k.get('r',0)+1;k['r']=n
     k['dosya']=f'{i}_r{n}.mp4';os.replace(f'{P}/d/{i}_son.mp4',f"{P}/d/{k['dosya']}");yukle(f"{P}/d/{k['dosya']}");k['durum']='hazir';k.pop('hata',None);kaydet(k)
 dok=queue.Queue()
 def doker():
-    import wave,numpy as np
-    from faster_whisper import WhisperModel
-    m=None
     while True:
         i=dok.get()
         try:
-            m=m or WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=2);o=f'{P}/d/{i}'
-            subprocess.run(['ffmpeg','-v','error','-y','-i',o+'_o.mp4','-ac','1','-ar','16000','-af','highpass=f=100',o+'.wav'],check=True);x=np.frombuffer(wave.open(o+'.wav').readframes(10**9),'i2').astype('f4')/32768
-            T=[[round(w.start,2),round(w.end,2),w.word.strip()] for s in m.transcribe(x,language='tr',beam_size=2,word_timestamps=True,condition_on_previous_text=False,vad_filter=True)[0] for w in s.words]
+            k=kes_yukle(i);e=k['bas']+k['sure']
+            for _ in range(40):
+                try:
+                    if float(open(f'canli/{K}/dokuldu').read())>=e: break
+                except Exception: pass
+                time.sleep(3)
+            T=[json.loads(l) for l in open(f'canli/{K}/sozler.jsonl')];T=sorted({(round(a-k['bas'],2),round(b-k['bas'],2),w) for a,b,w in T if a>=k['bas'] and b<=e})
             with kilit: k=kes_yukle(i);k['sozler']=T[:400];kaydet(k)
             print('DOKUM',i,' '.join(t[2] for t in T)[:700],flush=True)
         except Exception as e: print('HATA dokum',i,repr(e)[:200],flush=True)
 def isci():
     while True:
-        _,_,j=Q.get();t=j['tur'];h=None
+        _,no,j=Q.get();t=j['tur'];h=None
+        if t=='render' and sonis.get(j.get('kesit'))!=no: continue   # daha yenisi sirada
         try:
             if t=='kes':
                 a,b=float(j['bas']),float(j['son'])
@@ -155,15 +157,20 @@ def isci():
             elif t=='render':
                 k=kes_yukle(str(j['kesit'])) if re.fullmatch(r'\w{1,20}',str(j['kesit'])) else None
                 if not k: raise RuntimeError('kesit yok')
-                k['kurgu']=temiz(j.get('kurgu') or k['kurgu'],k['sure']);k['durum']='render';kaydet(k);yap_render(k);print('RENDER',k['id'],k['kurgu']['baslik'],flush=True)
+                k['kurgu']=temiz(j.get('kurgu') or k['kurgu'],k['sure']);k['durum']='render';kaydet(k);t0=time.time();yap_render(k);print('RENDER',round(time.time()-t0),'sn',k['id'],k['kurgu']['baslik'],flush=True)
                 if j.get('duzenKaydet'): yazj('duzen',{x:k['kurgu'][x] for x in('duzen','cam','ekran')})
         except Exception as e:
             h=metin(e,200);print('HATA',t,repr(e)[:400],flush=True)
             for k in kesitler():
                 if k['durum'] in('hazirlaniyor','render') and (k['id']==j.get('kesit') or t=='kes'): k['durum']='hata';k['hata']=h;kaydet(k)
         if j.get('id'): isler.append(dict(id=j['id'],durum='hata' if h else 'bitti',**({'not':h} if h else {})));uyan.set()
+sonis={}
 def sira(j,o=1):
     global say;say+=1;Q.put((o,say,j))
+    if j['tur']=='render':
+        sonis[j.get('kesit')]=say
+        k=kes_yukle(str(j['kesit'])) if re.fullmatch(r'\w{1,20}',str(j.get('kesit'))) else None
+        if k and k['durum']!='hazirlaniyor': k['durum']='render';kaydet(k)
 def dinle():
     while True:
         try: L=http('GET','/api/p/isler')

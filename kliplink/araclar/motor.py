@@ -129,7 +129,7 @@ def yap_kes(j):
     if k['kimden']!='oto': yap_render(k);print('KESIT',i,k['kimden'],k['sebep'][:120],flush=True)
 def yap_render(k):
     i=k['id'];k['cikis']=render(k,k['kurgu'],f'{P}/d/{i}_son.mp4');n=k.get('r',0)+1;k['r']=n
-    k['dosya']=f'{i}_r{n}.mp4';os.replace(f'{P}/d/{i}_son.mp4',f"{P}/d/{k['dosya']}");yukle(f"{P}/d/{k['dosya']}");k['durum']='hazir';k.pop('hata',None);kaydet(k)
+    k['dosya']=f'{i}_r{n}.mp4';os.replace(f'{P}/d/{i}_son.mp4',f"{P}/d/{k['dosya']}");yukle(f"{P}/d/{k['dosya']}");subprocess.run(['ffmpeg','-v','error','-y','-ss',str(k['cikis']*.4),'-i',f"{P}/d/{k['dosya']}",'-frames:v','1','-vf','scale=360:-2',f'{P}/d/{i}_p.jpg']);yukle(f'{P}/d/{i}_p.jpg');k['durum']='hazir';k.pop('hata',None);kaydet(k)
 dok=queue.Queue()
 def doker():
     while True:
@@ -253,4 +253,8 @@ def yerel():
         time.sleep(1)
 if __name__=='__main__':
     for f in(dinle,isci,doker,adaylar,yerel): threading.Thread(target=f,daemon=True).start()
+    for k in kesitler():   # yeniden acilista yarim isler
+        if k.get('isaret'): continue
+        if k['durum']=='render' and k.get('kurgu'): sira(dict(tur='render',kesit=k['id'],kurgu=k['kurgu']),2)
+        elif k['durum']=='hazirlaniyor': k['durum']='hata';k['hata']='yarıda kaldı, tekrar kes';kaydet(k)
     print('MOTOR acildi',flush=True);nabiz()

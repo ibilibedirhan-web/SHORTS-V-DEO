@@ -33,7 +33,7 @@ async function kopya(m,n){try{await navigator.clipboard.writeText(m);soyle(n+' k
 function liste(){const f=$('suz').value,L=D.kesitler.filter(k=>(k.isaret||'')===f);$('say').textContent=D.kesitler.filter(k=>!k.isaret&&k.durum==='hazir').length||'';
   if(!L.length){$('liste').replaceChildren(el('p','not',f?'Burada bir şey yok.':'Henüz kesit yok. Canlı sekmesinden kes, ya da sohbet gülünce kendisi düşer.'));return}
   $('liste').replaceChildren(...L.map(k=>{const c=el('article','kart'+(k.durum==='hazir'?'':' is')),r=el('button','res'),i=el('div','ic'),g=el('div','dg'),B=(t,f,a)=>{const b=el('button',a,t);b.onclick=f;g.append(b)};
-    if(k.kurgu)r.style.backgroundImage=`url("${url(k.id+'_p.jpg')}")`;r.append(el('span','',k.dosya?'▶ '+Math.round(k.cikis)+' sn':'…'));r.ariaLabel='Videoyu izle';r.onclick=()=>k.dosya&&izle(k);
+    if(k.kurgu)r.style.backgroundImage=`url("${url(k.id+'_p.jpg','&v='+(k.r||0))}")`;r.append(el('span','',k.dosya?'▶ '+Math.round(k.cikis)+' sn':'…'));r.ariaLabel='Videoyu izle';r.onclick=()=>k.dosya&&izle(k);
     i.append(el('strong','',ad(k)),el('small',k.durum==='hata'?'hata':'',`${DURUM[k.durum]||''}${k.hata?': '+k.hata:''} · yayın saati ${saat(k.an)}${k.saat?' · paylaş '+k.saat:''}`));
     if(k.claude)i.append(el('small','',k.claude));
     if(k.dosya){B('İzle',()=>izle(k),'ana')}if(k.kurgu&&k.sure)B('Düzenle',()=>ac(k.id));if(k.dosya)B('İndir',()=>{location.href=url(k.dosya,'&indir='+encodeURIComponent((ad(k).normalize('NFKD').replace(/ı/g,'i').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-').toLowerCase().slice(0,50)||'kesit')+'.mp4'))});
